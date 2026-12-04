@@ -269,3 +269,13 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(0,0,0,.1)}
 .ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
 .ig-grid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;height:auto}
 .ig-foot{text-align:center;margin-top:18px}.ig-foot a{color:var(--accent);font-weight:700}
+/* YouTube Shorts embeds (click-to-load) */
+.vid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;max-width:1000px}
+.vid{margin:0;display:flex;flex-direction:column;gap:10px}
+.vid .yt,.vid iframe{position:relative;display:block;width:100%;aspect-ratio:9/16;border:0;background:#111;overflow:hidden}
+.vid .yt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.vid .yt:hover img{transform:scale(1.03)}
+.vid .play{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:rgba(154,88,36,.92);box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.vid .play::after{content:"";position:absolute;left:27px;top:21px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent #fff}
+.vid figcaption{font-size:13px;font-weight:600;line-height:1.35;color:var(--ink2)}
+@media (max-width:620px){.vid-grid{grid-template-columns:repeat(2,1fr);gap:12px}}

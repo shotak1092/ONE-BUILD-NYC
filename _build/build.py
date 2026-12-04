@@ -343,7 +343,7 @@ def footer():
 <p style="margin:18px 0 0;max-width:300px">Licensed contractors, plumbers, electricians and automation specialists. One contract, one crew, one schedule.</p></div>
 <div><h4>Services</h4>{svc}</div>
 <div><h4>Areas</h4>{areas_f}</div>
-<div><h4>Company</h4><a href="/work/">Our Work</a><a href="/process/">Process</a><a href="/services/co-op-condo-renovation/">Co-op &amp; Condo Renovation</a><a href="/faq/">FAQ</a><a href="/blog/">Blog</a><a href="/services/">All Services</a><a href="/contact/">Contact</a></div>
+<div><h4>Company</h4><a href="/work/">Our Work</a><a href="/process/">Process</a><a href="/services/co-op-condo-renovation/">Co-op &amp; Condo Renovation</a><a href="/faq/">FAQ</a><a href="/blog/">Blog</a><a href="https://www.youtube.com/@onebuildnyc" target="_blank" rel="noopener">YouTube</a><a href="/services/">All Services</a><a href="/contact/">Contact</a></div>
 <div><h4>Contact</h4><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a><a href="mailto:{EMAIL}">{EMAIL}</a><p style="margin:10px 0 0">{AREAS}</p></div>
 </div>
 <div class="legal"><span>© 2026 One Build NYC. One Build NYC is a trade name of ISL Progress Inc. Licensed &amp; insured. NYC Home Improvement Contractor License #621290</span><span>Design-Build · New York City</span></div>
@@ -473,6 +473,38 @@ def faq_ld(items):
 LUTRON = '<div class="lutron-badge"><img src="/assets/lutron-platinum-2026.png" alt="Lutron Platinum Dealer 2026" width="120" height="109" loading="lazy"><div><b>Lutron Platinum Dealer</b><span>Lighting control and motorized shades designed, installed and programmed by a 2026 Lutron Platinum Dealer.</span></div></div>'
 # ---------------------------------------------------------------- home
 HERO_CATS = ["renovations", "kitchens", "bathrooms", "window-treatments", "electrical", "smart-home"]
+
+# ---------------------------------------------------------------- YouTube videos
+# Newest first. Add each new One Build NYC Short here; tags = service slugs it belongs on.
+YOUTUBE = "https://www.youtube.com/@onebuildnyc"
+VIDEOS = [
+ dict(id="x0G61kTGUNo", title="Hidden Motorized Shade Pockets | NYC Brick Loft", date="2026-12-04",
+      desc="Recessed shade pockets built flush into the ceiling of a historic brick loft, with motorized roller shades that disappear.",
+      tags=["window-treatments", "renovations"]),
+ dict(id="PDA9bkL20MM", title="Broome Street Loft | Lutron Sivoia QS Shades + RadioRA 2", date="2026-12-01",
+      desc="A Broome Street loft with a full kitchen remodel, Lutron Sivoia QS shades, RadioRA 2 lighting control and whole-home audio.",
+      tags=["window-treatments", "smart-home", "lighting-control", "kitchens"]),
+]
+YT_JS = ("<script>document.addEventListener('click',function(e){var a=e.target.closest('.yt');if(!a)return;e.preventDefault();"
+         "var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.id+'?autoplay=1&playsinline=1&rel=0';"
+         "f.title=a.dataset.title;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;"
+         "a.replaceWith(f);});</script>")
+def video_card(v):
+    return (f'<figure class="vid"><a class="yt" href="https://www.youtube.com/shorts/{v["id"]}" data-id="{v["id"]}" data-title="{esc(v["title"])}" '
+            f'aria-label="Play video: {esc(v["title"])}"><img src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg" alt="{esc(v["title"])}" loading="lazy" width="480" height="360">'
+            f'<span class="play" aria-hidden="true"></span></a><figcaption>{esc(v["title"])}</figcaption></figure>')
+def video_grid(vids):
+    return '<div class="vid-grid">' + "".join(video_card(v) for v in vids) + '</div>' + YT_JS
+def video_ld(vids):
+    return [{"@context": "https://schema.org", "@type": "VideoObject", "name": v["title"], "description": v["desc"],
+             "thumbnailUrl": f'https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg', "uploadDate": v["date"],
+             "embedUrl": f'https://www.youtube.com/embed/{v["id"]}', "contentUrl": f'https://www.youtube.com/shorts/{v["id"]}'} for v in vids]
+def videos_for(slug): return [v for v in VIDEOS if slug in v["tags"]]
+def video_section(vids, heading="See it on video.", eyebrow="Project Videos", alt=False):
+    if not vids: return ""
+    return (f'<section class="section{" alt" if alt else ""}"><div class="wrap"><div class="section-head"><div class="eyebrow">{eyebrow}</div>'
+            f'<h2 class="h2">{heading}</h2></div>{video_grid(vids)}'
+            f'<div style="margin-top:28px"><a class="btn btn-line" href="{YOUTUBE}" target="_blank" rel="noopener">More on YouTube</a></div></div></section>')
 _svc = {s["slug"]: s for s in SERVICES}
 cats = "".join(f'<li><a href="/services/{k}/">{_svc[k]["name"]}</a></li>' for k in HERO_CATS)
 home = f'''<section class="hero">
@@ -511,6 +543,7 @@ home = f'''<section class="hero">
 <div style="margin-top:32px"><a class="btn btn-accent" href="/work/">See all projects</a></div>
 </div></section>
 
+{video_section(VIDEOS[:3], heading="Watch the work.", eyebrow="On Video")}
 <section class="section"><div class="wrap">
 <div class="section-head"><div class="eyebrow">Process</div><h2 class="h2">Built in the right order, the first time.</h2></div>
 {STEPS}
@@ -558,6 +591,7 @@ for s in SERVICES:
 <div class="section-head"><div class="eyebrow">Our Work</div><h2 class="h2">{esc(s["name"])} projects</h2></div>
 {gallery(s["gallery"], wide=[s["gallery"][0]])}
 </div></section>
+{video_section(videos_for(s["slug"]), heading=f'{esc(s["name"])} on video.')}
 
 <section class="section"><div class="wrap">
 <div class="section-head"><div class="eyebrow">Why One Build</div><h2 class="h2">Every trade on the same schedule.</h2></div>
@@ -578,13 +612,14 @@ for s in SERVICES:
 </div></section>
 {cta(bg=s["hero"])}'''
     page(f'/services/{s["slug"]}/', f'{s["title"]} | One Build NYC',
-         f'{s["short"]} {s["name"]} by One Build NYC: licensed trades, one contract. Call (888) 781-7547.', body, og=s["hero"], extra_ld=[service_ld(s), faq_ld(SVC_FAQS[s["slug"]])])
+         f'{s["short"]} {s["name"]} by One Build NYC: licensed trades, one contract. Call (888) 781-7547.', body, og=s["hero"], extra_ld=[service_ld(s), faq_ld(SVC_FAQS[s["slug"]])] + video_ld(videos_for(s["slug"])))
 
 # ---------------------------------------------------------------- work
 baths = SVC["bathrooms"]["gallery"]
 work = f'''<section class="page-hero"><img src="{img("led-wall-lounge")}" alt="" fetchpriority="high"><div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / Our Work</div><div class="eyebrow">Our Work</div>
 <h1>From open walls to finished rooms.</h1><p>Real projects, photographed on site, from rough-in to handoff.</p></div></section>
+{video_section(VIDEOS, heading="Projects on video.")}
 
 <section class="section"><div class="wrap">
 <div class="block"><div class="block-head"><h3>Vaulted great room, studs to finish</h3><span>One crew · four stages</span></div>
@@ -633,7 +668,7 @@ work = f'''<section class="page-hero"><img src="{img("led-wall-lounge")}" alt=""
 </div></section>
 {cta()}'''
 page("/work/", "Our Work | Renovation, Bathroom & Home Theater Projects | One Build NYC",
-     "Before and after renovation, kitchen, bathroom, home theater and outdoor projects by One Build NYC in New York City, Long Island and Westchester.", work, active="work", og="led-wall-lounge")
+     "Before and after renovation, kitchen, bathroom, home theater and outdoor projects by One Build NYC in New York City, Long Island and Westchester.", work, active="work", og="led-wall-lounge", extra_ld=video_ld(VIDEOS))
 
 # ---------------------------------------------------------------- process
 proc = f'''<section class="page-hero"><img src="{img("ceiling-rough-in")}" alt="" fetchpriority="high"><div class="wrap">
