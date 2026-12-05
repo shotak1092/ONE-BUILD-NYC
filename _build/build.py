@@ -478,6 +478,9 @@ HERO_CATS = ["renovations", "kitchens", "bathrooms", "window-treatments", "elect
 # Newest first. Add each new One Build NYC Short here; tags = service slugs it belongs on.
 YOUTUBE = "https://www.youtube.com/@onebuildnyc"
 VIDEOS = [
+ dict(id="yLn0tQPlm5E", title="Motorized Shades on a Floor-to-Ceiling Glass Facade", date="2026-12-04",
+      desc="Motorized shades across a floor-to-ceiling glass facade, every window lowering in sync for privacy on command.",
+      tags=["window-treatments", "smart-home"]),
  dict(id="x0G61kTGUNo", title="Hidden Motorized Shade Pockets | NYC Brick Loft", date="2026-12-04",
       desc="Recessed shade pockets built flush into the ceiling of a historic brick loft, with motorized roller shades that disappear.",
       tags=["window-treatments", "renovations"]),
