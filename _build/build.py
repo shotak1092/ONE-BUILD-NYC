@@ -942,7 +942,7 @@ with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
             "".join(f"  <url><loc>{DOMAIN}{p}</loc><lastmod>{BUILD_DATE}</lastmod></url>\n" for p in PAGES) + "</urlset>\n")
 with open(os.path.join(ROOT, "robots.txt"), "w") as f:
-    f.write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
+    f.write(f"User-agent: *\nAllow: /\nDisallow: /social/\nSitemap: {DOMAIN}/sitemap.xml\n")
 with open(os.path.join(ROOT, "assets", "favicon.svg"), "w") as f:
     f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#F2EFEA"/><rect x="6" y="6" width="52" height="52" fill="none" stroke="#9A5824" stroke-width="5"/><text x="32" y="45" font-family="Georgia,serif" font-size="36" text-anchor="middle" fill="#9A5824">1</text></svg>')
 print("built", len(PAGES), "pages")
