@@ -347,6 +347,7 @@ def footer():
 <div><h4>Contact</h4><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a><a href="mailto:{EMAIL}">{EMAIL}</a><p style="margin:10px 0 0">{AREAS}</p></div>
 </div>
 <div class="legal"><span>© 2026 One Build NYC. One Build NYC is a trade name of ISL Progress Inc. Licensed &amp; insured. NYC Home Improvement Contractor License #621290</span><span>Design-Build · New York City</span></div>
+<div class="chakra-strip" aria-hidden="true" style="display:flex;justify-content:center;padding:22px 0 4px;opacity:.35"><img src="/images/chakra-strip.svg" alt="" width="280" height="44" loading="lazy" style="width:280px;max-width:70vw;height:auto"></div>
 </div></footer>'''
 
 def page(path, title, desc, body, active="", og=None, extra_ld=None, minimal=False):
