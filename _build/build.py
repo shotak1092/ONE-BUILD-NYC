@@ -3,7 +3,7 @@
 Edit content in this file, rerun, commit. Output goes to the repo root."""
 import os, json, html, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from content_seo import FAQS, AREAS_LIST, SVC_FAQS, HOME_FAQ, PLANNING_FAQS
+from content_seo import FAQS, AREAS_LIST, SVC_FAQS, HOME_FAQ, PLANNING_FAQS, BORO_SVC, BORO_SVC_LABEL, BORO_SVC_READ
 from content_blog import POSTS
 from content_hoods import HOODS, GALLERY as HOOD_GALLERY, COOP_FAQ
 from content_posts_md import load_md_posts
@@ -28,14 +28,14 @@ SERVICES = [
   includes=["Design walkthrough and single written scope","Demolition and debris removal","Framing, drywall and taping","Flooring, tile and millwork","Paint and finish carpentry","Additions, decks and paver patios","Licensed plumbing and electrical","Lighting, shades, audio and network planned in"],
   gallery=["double-height-great-room","grid-glass-shower-farmhouse-sink","mirror-tv-linear-fireplace","loft-oak-bookcase-shades","slat-wall-fireplace-speakers","oak-wardrobe-tile-wall","platform-room-pendants","oak-panel-wall-cabinet","walk-in-closet-led","vaulted-framing","vaulted-scaffolding","vaulted-finishes","vaulted-feature-wall","brick-loft-before","brick-loft-kitchen","addition-framing","addition-exterior","addition-interior","composite-deck","deck-paver-patio","paver-patio","protected-job-site"]),
  dict(slug="kitchens", name="Kitchens", kicker="Kitchen Remodeling",
-  title="Kitchen Remodeling in NYC",
+  title="Kitchen Remodeling Contractor in NYC",
   hero="glass-house-kitchen",
   short="Layout, cabinetry, plumbing, appliance circuits and lighting, built as one job.",
   intro="A kitchen touches every trade at once: gas and water lines, dedicated appliance circuits, venting, under-cabinet and scene lighting, and often built-in audio. We plan all of it on day one so the walls only get closed once.",
   includes=["Layout and cabinetry installation","Countertops, backsplash and tile","Sink, dishwasher, gas and water lines","Dedicated appliance circuits and panel work","Recessed, under-cabinet and pendant lighting","Lighting control scenes and keypads","Built-in ceiling speakers","Laundry and pantry build-outs"],
   gallery=["kitchen-rough-in-blocking","blue-shaker-kitchen-waterfall-peninsula","white-slab-kitchen-peninsula","white-slab-kitchen-front","white-shaker-pantry-wall","glass-house-kitchen","gray-shaker-kitchen","white-shaker-kitchen","brick-loft-kitchen","beamed-kitchen","kitchen-laundry-after","brick-loft-before"]),
  dict(slug="bathrooms", name="Bathrooms", kicker="Bathroom Remodeling",
-  title="Bathroom Remodeling in NYC",
+  title="Bathroom Remodeling Contractor in NYC",
   hero="double-vanity-marble-shower",
   short="Full gut to finish: tile, fixtures, glass, lighting and ventilation.",
   intro="From compact co-op baths to marble primary suites, we take bathrooms down to the studs and rebuild them with licensed plumbing, proper waterproofing and lighting that actually works at the mirror.",
@@ -571,6 +571,25 @@ idx = f'''<section class="page-hero"><img src="{img("vaulted-feature-wall")}" al
 {cta()}'''
 page("/services/", "Services | One Build NYC", "Renovations, kitchens, bathrooms, gut renovations, plumbing, electrical, smart home, window treatments, lighting control and home theater in New York City, Long Island and Westchester.", idx)
 
+def _bname(slug): return next(x["name"] for x in AREAS_LIST if x["slug"] == slug)
+def boro_section(svc):
+    lab = BORO_SVC_LABEL[svc]
+    cards = "".join(f'<div class="point"><h3 style="font-size:19px;margin:0">{lab} in {esc(_bname(b))}</h3><span>{esc(t)}</span><a href="/areas/{b}/" style="color:var(--accent);font-weight:700;font-size:15px">Renovating in {esc(_bname(b))} →</a></div>' for b, t in BORO_SVC[svc].items())
+    reads = " · ".join(f'<a href="{u}" style="color:var(--accent);font-weight:700">{esc(n)}</a>' for n, u in BORO_SVC_READ[svc])
+    return f'''<section class="section"><div class="wrap">
+<div class="section-head"><div class="eyebrow">By borough</div><h2 class="h2">{lab} in Manhattan, Brooklyn, Queens and Staten Island.</h2></div>
+<div class="points">{cards}</div>
+<p style="margin-top:28px">Planning guides: {reads}</p>
+</div></section>'''
+def area_svc_section(b):
+    if b not in BORO_SVC["kitchens"]: return ""
+    bn = esc(_bname(b))
+    cards = "".join(f'<div class="point"><h3 style="font-size:19px;margin:0">{BORO_SVC_LABEL[k]} in {bn}</h3><span>{esc(BORO_SVC[k][b])}</span><a href="/services/{k}/" style="color:var(--accent);font-weight:700;font-size:15px">{BORO_SVC_LABEL[k]} →</a></div>' for k in ("kitchens","bathrooms"))
+    return f'''<section class="section"><div class="wrap">
+<div class="section-head"><div class="eyebrow">Kitchens &amp; bathrooms</div><h2 class="h2">Kitchen and bathroom remodeling in {bn}.</h2></div>
+<div class="points" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">{cards}</div>
+</div></section>'''
+
 # ---------------------------------------------------------------- service pages
 for s in SERVICES:
     others = [o for o in SERVICES if o["slug"] != s["slug"]][:3] if s["slug"] in ("renovations",) else [o for o in SERVICES if o["slug"] != s["slug"]]
@@ -602,6 +621,7 @@ for s in SERVICES:
 {WHY}
 </div></section>
 
+{boro_section(s["slug"]) if s["slug"] in BORO_SVC else ""}
 <section class="section" style="padding:56px 0"><div class="wrap"><div class="eyebrow" style="margin-bottom:16px">{esc(s["name"])} across New York</div><div class="btn-row">{"".join(f'<a class="btn btn-line btn-sm" href="/areas/{a["slug"]}/">{a["name"]}</a>' for a in AREAS_LIST)}</div></div></section>
 
 <section class="section alt"><div class="wrap" style="max-width:900px">
@@ -759,6 +779,7 @@ for a in AREAS_LIST:
 <div class="section-head"><div class="eyebrow">Services in {esc(a["name"])}</div><h2 class="h2">What we build here.</h2></div>
 {svc_cards([SVC[x] for x in a["services"]])}
 </div></section>
+{area_svc_section(a["slug"])}
 <section class="section"><div class="wrap">
 <div class="section-head"><div class="eyebrow">Our Work</div><h2 class="h2">Recent projects.</h2></div>
 {gallery(a["gallery"], wide=[a["gallery"][0]])}

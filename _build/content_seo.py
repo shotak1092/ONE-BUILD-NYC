@@ -176,3 +176,25 @@ SVC_FAQS = {
 }
 
 HOME_FAQ = [0, 2, 3, 8, 7]
+
+# Service-by-borough copy. Shown on the service page (all four boroughs) and on each
+# borough's area page (kitchens + bathrooms). No new URLs. NYC only, no prices.
+BORO_SVC = {
+ "kitchens": {
+  "manhattan": "Most Manhattan kitchen remodels happen in co-ops and condos, so the board is part of the job. Moving a sink or range usually needs the building's approval and a plumbing or gas permit, and work runs inside the building's hours with the freight elevator booked for cabinets and countertops. We prepare the alteration paperwork and certificates of insurance, and our licensed plumbers and electricians file their own permits.",
+  "brooklyn": "Brooklyn kitchens are often in brownstones, rowhouses and converted lofts, where opening the kitchen to the dining room or parlor is the usual goal. Old walls tend to hide outdated wiring and piping, so we plan new appliance circuits, gas and water lines with the layout, and keep exposed brick and original details where they work.",
+  "queens": "In Queens we remodel kitchens in attached and detached houses as well as co-op apartments. Most jobs add dedicated appliance circuits, move plumbing or gas, and replace the lighting, all of which need licensed trades and permits. We file them and can add a laundry hookup as part of the same job.",
+  "staten-island": "Our renovation crew is based on Staten Island, and kitchens here are usually in detached or semi-attached houses with room to change the layout: walls opened up, islands added, a kitchen joined to a new deck or addition. Construction, plumbing, electrical and lighting run on one schedule, so the kitchen is closed up once.",
+ },
+ "bathrooms": {
+  "manhattan": "Manhattan bathrooms are mostly in co-ops and condos, where the board decides how far a bathroom can move. Many buildings restrict putting a wet room over a neighbor's living space, and the location of the old risers decides where drains can go. We check the alteration agreement and the risers before design, then rebuild with licensed plumbing, waterproofing and ventilation inside the building's work hours.",
+  "brooklyn": "In brownstones and rowhouses, a bathroom remodel often means replacing old supply and drain lines, leveling floors, or adding a bath on a floor that never had one. Our licensed plumbers file the permits and rough in on the same schedule as tile and lighting, so the walls close once.",
+  "queens": "Queens bathroom remodels range from co-op baths to full baths in attached houses: tub-to-shower conversions, new tile and fixtures, better ventilation, and replacing old piping found during demolition. Plumbing is done by licensed New York plumbers, permitted and inspected.",
+  "staten-island": "Staten Island houses often have room for bigger bathrooms: walk-in showers, double vanities, a primary suite carved out of an extra bedroom. Our crew works on the Island, and plumbing, electrical and lighting are handled by our own licensed trades on one schedule.",
+ },
+}
+BORO_SVC_LABEL = {"kitchens": "Kitchen remodeling", "bathrooms": "Bathroom remodeling"}
+BORO_SVC_READ = {
+ "kitchens": [("NYC kitchen renovation cost", "/blog/nyc-kitchen-renovation-cost/"), ("Open-concept kitchen remodels", "/blog/open-concept-kitchen-remodel-nyc/"), ("Kitchen island renovation", "/blog/kitchen-island-renovation-nyc/")],
+ "bathrooms": [("NYC bathroom renovation cost", "/blog/nyc-bathroom-renovation-cost/"), ("Permits for a bathroom remodel", "/blog/permits-for-bathroom-remodel-nyc/"), ("Walk-in shower remodels", "/blog/walk-in-shower-remodel-nyc/")],
+}
