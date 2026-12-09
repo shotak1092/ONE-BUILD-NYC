@@ -22,3 +22,10 @@
   from = "/areas/new-jersey/*"
   to = "/"
   status = 301
+
+# Keep build sources and the content calendar off the live site
+[[redirects]]
+  from = "/_build/*"
+  to = "/404.html"
+  status = 404
+  force = true
