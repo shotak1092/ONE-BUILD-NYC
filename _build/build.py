@@ -33,14 +33,14 @@ SERVICES = [
   short="Layout, cabinetry, plumbing, appliance circuits and lighting, built as one job.",
   intro="A kitchen touches every trade at once: gas and water lines, dedicated appliance circuits, venting, under-cabinet and scene lighting, and often built-in audio. We plan all of it on day one so the walls only get closed once.",
   includes=["Layout and cabinetry installation","Countertops, backsplash and tile","Sink, dishwasher, gas and water lines","Dedicated appliance circuits and panel work","Recessed, under-cabinet and pendant lighting","Lighting control scenes and keypads","Built-in ceiling speakers","Laundry and pantry build-outs"],
-  gallery=["kitchen-rough-in-blocking","blue-shaker-kitchen-waterfall-peninsula","white-slab-kitchen-peninsula","white-slab-kitchen-front","white-shaker-pantry-wall","glass-house-kitchen","gray-shaker-kitchen","white-shaker-kitchen","brick-loft-kitchen","beamed-kitchen","kitchen-laundry-after","brick-loft-before"]),
+  gallery=["oak-kitchen-waterfall-island","oak-wet-bar-wine-fridge","condo-kitchen-peninsula-stools","condo-kitchen-open-living","kitchen-rough-in-blocking","blue-shaker-kitchen-waterfall-peninsula","white-slab-kitchen-peninsula","white-slab-kitchen-front","white-shaker-pantry-wall","glass-house-kitchen","gray-shaker-kitchen","white-shaker-kitchen","brick-loft-kitchen","beamed-kitchen","kitchen-laundry-after","brick-loft-before"]),
  dict(slug="bathrooms", name="Bathrooms", kicker="Bathroom Remodeling",
   title="Bathroom Remodeling Contractor in NYC",
   hero="double-vanity-marble-shower",
   short="Full gut to finish: tile, fixtures, glass, lighting and ventilation.",
   intro="From compact co-op baths to marble primary suites, we take bathrooms down to the studs and rebuild them with licensed plumbing, proper waterproofing and lighting that actually works at the mirror.",
   includes=["Full demolition and waterproofing","Walk-in showers, tubs and glass enclosures","Wall and floor tile, niches and benches","Vanities, medicine cabinets and mirrors","Licensed plumbing and fixture installation","Vanity, shower and recessed lighting","Exhaust fans and GFCI circuits","Smart toilets, heated floors and in-ceiling speakers"],
-  gallery=["grid-glass-shower-farmhouse-sink","green-tile-pebble-shower","wall-hung-sink-tile-mirror-cedar","sky-ceiling-led-bathroom","black-gold-powder-room","greek-key-tile-thermostat","zellige-bath-freestanding-tub","zellige-double-vanity","double-vanity-marble-shower","marble-shower","brass-zellige-bathroom","onyx-shower-sauna","black-white-smart-bath","greek-key-shower","walk-in-glass-shower","black-fixture-tub","hex-niche-bath","hex-niche-bath-2","hex-floor-tile","double-vanity-sconces","blue-subway-bath","soaking-tub","vanity-wainscot","subway-tub-surround","round-mirror-bath","octagon-floor-bath","subway-shelves-shower","subway-window-shower","patterned-floor-tile"]),
+  gallery=["condo-bath-glass-shower","condo-bath-floating-vanity","grid-glass-shower-farmhouse-sink","green-tile-pebble-shower","wall-hung-sink-tile-mirror-cedar","sky-ceiling-led-bathroom","black-gold-powder-room","greek-key-tile-thermostat","zellige-bath-freestanding-tub","zellige-double-vanity","double-vanity-marble-shower","marble-shower","brass-zellige-bathroom","onyx-shower-sauna","black-white-smart-bath","greek-key-shower","walk-in-glass-shower","black-fixture-tub","hex-niche-bath","hex-niche-bath-2","hex-floor-tile","double-vanity-sconces","blue-subway-bath","soaking-tub","vanity-wainscot","subway-tub-surround","round-mirror-bath","octagon-floor-bath","subway-shelves-shower","subway-window-shower","patterned-floor-tile"]),
  dict(slug="gut-renovations", name="Gut Renovations", kicker="Full Gut Renovations",
   title="Gut Renovations in NYC",
   hero="vaulted-framing",
@@ -288,6 +288,19 @@ ALT.update({
  "corner-cameras-conduit":"Dome and bullet cameras on a building corner with conduit",
  "condo-shades-track-lighting":"Condo living area with roller shades, track lighting and a wall-mounted TV",
  "high-rise-bedroom-tv":"High-rise bedroom with a wall-mounted TV and soundbar",
+})
+ALT.update({
+ "oak-kitchen-waterfall-island":"Oak slab-front kitchen with a panel-ready refrigerator, stone backsplash and a waterfall stone island",
+ "oak-wet-bar-wine-fridge":"Oak wet bar with rounded open end shelves, bowtie inlays, a stone top, brass faucet and built-in wine fridge",
+ "condo-kitchen-peninsula-stools":"High-rise condo kitchen with flush white cabinetry, a long stone peninsula and recessed lighting",
+ "condo-kitchen-open-living":"Open condo kitchen and living area with large-format dark porcelain floor tile",
+ "condo-bath-glass-shower":"Condo shower with marble-look porcelain walls, hex mosaic floor and a frameless glass enclosure",
+ "condo-bath-floating-vanity":"Condo bathroom with a floating white vanity, lit mirror cabinet and walk-in glass shower",
+ "fluted-pilaster-install":"Fluted wood pilaster going up on a dining room wall, with the sconce box set in place",
+ "dining-mural-before":"Dining room wall framed by fluted pilasters, prepped before the mural",
+ "dining-mural-after":"Forest landscape mural finished between fluted pilasters and crown molding",
+ "kids-room-before":"Kids' bedroom before, with plain painted walls above the chair rail",
+ "kids-room-striped-after":"Kids' bedroom after, with striped wallcovering above the chair rail",
 })
 CAP = {
  "patio-lighting-rendering":"Lighting design rendering",
@@ -658,6 +671,8 @@ work = f'''<section class="page-hero"><img src="{img("led-wall-lounge")}" alt=""
 {gallery(["brownstone-gut-spray-foam-bay-window","brownstone-hallway-rough-in","kitchen-rough-in-blocking","brownstone-rough-in","hydronic-manifold-pumps","wall-hung-navien-units","high-rise-prewire-protected","basement-theater-framing","tv-niche-drywall-prewire","led-wall-cabinets-back","theater-speaker-backboxes","steel-stud-rough-in","speaker-backbox-framing","theater-wall-prep","drywall-low-voltage"], wide=["brownstone-rough-in"])}</div>
 
 <div class="block grid g2" style="gap:44px 28px">
+{pair("Dining room mural wall","dining-mural-before","dining-mural-after")}
+{pair("Kids' bedroom","kids-room-before","kids-room-striped-after")}
 {pair("Brick loft kitchen","brick-loft-before","brick-loft-kitchen")}
 {pair("Brownstone fireplace wall","fireplace-tv-before","fireplace-tv-after")}
 {pair("Living room media wall","media-wall-before","media-wall-after")}
@@ -667,6 +682,9 @@ work = f'''<section class="page-hero"><img src="{img("led-wall-lounge")}" alt=""
 {pair("Back office slat wall","slat-wall-install","slat-wall-camera-monitor","Install","Finished")}
 {pair("Bay window shades","bay-window-shades-before","bay-window-shades-after","Install day","Finished")}
 </div>
+
+<div class="block"><div class="block-head"><h3>Kitchens, built-ins &amp; millwork</h3><span>Cabinetry · stone · finish carpentry</span></div>
+{gallery(["oak-kitchen-waterfall-island","oak-wet-bar-wine-fridge","condo-kitchen-peninsula-stools","condo-kitchen-open-living","fluted-pilaster-install"], wide=["oak-kitchen-waterfall-island"])}</div>
 
 <div class="block"><div class="block-head"><h3>Manhattan loft, finished end to end</h3><span>Millwork · recessed shades · lighting · bath</span></div>
 {gallery(["terrace-solar-shades-manhattan","drop-down-projection-screen-living-room","brooklyn-bedroom-shades-raised","loft-shade-pockets-cut","loft-oak-bookcase-shades","loft-shades-three-windows","loft-shades-built-ins-wide","loft-shades-wide-floor","loft-recessed-shade-pocket","loft-shade-side-channel","shade-hembar-brush-seal","loft-sheer-arched-windows","platform-room-pendants","walk-in-closet-led","oak-wardrobe-tile-wall","oak-panel-wall-cabinet","terrace-slider-shade","zellige-bath-freestanding-tub","zellige-double-vanity"])}</div>
