@@ -953,7 +953,7 @@ for pst in POSTS:
 <section class="section alt"><div class="wrap"><div class="section-head"><div class="eyebrow">Related Services</div><h2 class="h2">Where this applies.</h2></div>{svc_cards([SVC[x] for x in pst["services"]][:3])}</div></section>
 <section class="section"><div class="wrap"><div class="section-head"><div class="eyebrow">More from the blog</div></div><div class="grid g3">{"".join(post_card(o) for o in more)}</div></div></section>"""
     art = {"@context":"https://schema.org","@type":"BlogPosting","headline":pst["title"],"description":pst["desc"],
-           "datePublished":pst["date"],"dateModified":pst["date"],"image":DOMAIN + img(pst["hero"]),
+           "datePublished":pst["date"],"dateModified":pst.get("updated", pst["date"]),"image":DOMAIN + img(pst["hero"]),
            "author":{"@type":"Organization","name":"One Build NYC"},"publisher":{"@type":"Organization","name":"One Build NYC"},
            "mainEntityOfPage":f'{DOMAIN}/blog/{pst["slug"]}/'}
     page(f'/blog/{pst["slug"]}/', pst["title"] if len(pst["title"]) > 48 else f'{pst["title"]} | One Build NYC', pst["desc"], body, active="blog", og=pst["hero"], extra_ld=[art])

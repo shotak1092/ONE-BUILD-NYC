@@ -1,7 +1,8 @@
 ---
-title: "Whole House Renovation Cost in NYC: A Budget Guide"
-description: What a whole house renovation costs in NYC, from cosmetic refresh to full gut, plus permits, co-op and condo fees, and contingency to plan for.
+title: "House Renovation Cost in NYC (2026): Per Sq Ft, Size and Room"
+description: What a whole house renovation costs in NYC per square foot, by home size and room by room, plus timelines, permits, board fees and contingency.
 date: 2026-11-17
+updated: 2026-12-17
 hero: brownstone-hallway-rough-in
 services: renovations, gut-renovations, plumbing, electrical, smart-home
 intro: National guides put a whole house renovation at $15 to $150 per square foot. New York City doesn't fit that range. Brick Underground's NYC renovation guide puts basic work at $100 to $200 per square foot and a gut with mid-range materials at $250 to $300, before architect fees, permits and building costs. Those are published averages, not a quote. This guide explains what moves a whole-home budget in the five boroughs, where the money goes, and how to build a number that holds.
@@ -32,6 +33,20 @@ Its examples show how quickly totals climb:
 
 The guide is undated, so treat it as a frame, not a price list. Only a walkthrough of your home can turn a range into a number.
 
+## Whole house renovation cost by home size
+
+Multiplying those published per-foot ranges by common NYC home sizes gives a starting frame. These are construction estimates only. Design, permits, board fees and contingency come on top.
+
+| Home | Approx. size | Basic renovation ($100 to $200/sq ft) | Gut, mid-range materials ($250 to $300/sq ft) |
+|---|---|---|---|
+| Studio | 500 sq ft | $50,000 to $100,000 | $125,000 to $150,000 |
+| One-bedroom | 750 sq ft | $75,000 to $150,000 | $187,500 to $225,000 |
+| Two-bedroom | 1,100 sq ft | $110,000 to $220,000 | $275,000 to $330,000 |
+| Three-bedroom | 1,500 sq ft | $150,000 to $300,000 | $375,000 to $450,000 |
+| Brownstone | 3,200 sq ft | $320,000 to $640,000 | $800,000 to $960,000 |
+
+Another quick check comes from Bolster, an NYC design-build firm writing in [Brick Underground](https://www.brickunderground.com/improve/bolster/how-to-use-property-value-to-calculate-cost-gut-renovation-nyc): on its data, a full gut in NYC tends to run about 50 percent of the home's value, and a partial or cosmetic renovation at least 10 percent. If your per-foot math and the home-value check land far apart, revisit the scope.
+
 ## Cosmetic, mid-range or gut: decide the scope first
 
 "Whole house renovation" covers three very different jobs. Settle which one you're doing before you compare any prices.
@@ -55,6 +70,19 @@ A whole-house budget is the sum of its rooms and its systems.
 **Low-voltage and smart home.** Networking, lighting control, motorized shades and audio cost far less to run during rough-in than to retrofit into finished plaster. See [what to wire and when](/blog/smart-home-wiring-nyc/).
 
 **Hidden conditions.** The Department of Buildings notes that [pre-1987 buildings may have piping and equipment insulated with asbestos](https://www.nyc.gov/site/buildings/dob/project-requirements-asbestos.page) and requires an asbestos assessment before a permit is issued. If abatement is needed, it becomes its own cost and its own step in the schedule.
+
+## Cost room by room
+
+| Room or system | Typical NYC range | Source |
+|---|---|---|
+| Kitchen, mid-range | $25,000 to $40,000; $90,000 and up for larger kitchens and high-end finishes | [Brick Underground](https://www.brickunderground.com/guides/how-to-renovate) |
+| Bathroom gut, typical 5 by 7 ft | $25,000 to $50,000 | [Brick Underground](https://www.brickunderground.com/guides/how-to-renovate/cost-of-renovating-a-brownstone-vs-a-condo-or-co-op) |
+| Bathroom gut, basic finishes | $15,000 to $25,000 and up | One Build NYC jobs |
+| Electrical panel replacement | $1,500 to $3,000 | One Build NYC jobs |
+| Service upgrade, 100 to 200 amp | $3,000 to $5,000 | One Build NYC jobs |
+| Low-voltage, lighting control, shades | Far less at rough-in than as a retrofit | One Build NYC jobs |
+
+Add the rooms you're changing, then the systems behind them. A whole house budget that only adds up rooms usually misses the wiring, pipe and panel work that makes the rooms possible.
 
 ## NYC costs that national guides leave out
 
@@ -82,6 +110,19 @@ The city [allows residential construction on weekdays, 7 AM to 6 PM](https://por
 ### Houses carry extra scope
 
 A brownstone in [Brooklyn](/areas/brooklyn/) or a house in [Queens](/areas/queens/) or [Staten Island](/areas/staten-island/) can include roof, facade, windows, boiler and structural work that an apartment in [Manhattan](/areas/manhattan/) doesn't. In a landmarked district, exterior changes also go through Landmarks review, which adds time and design cost.
+
+## How long a whole house renovation takes in NYC
+
+Time is a cost too: rent or a second mortgage while you're out, and more weeks of labor. [Brick Underground's timeline guide](https://www.brickunderground.com/guides/how-to-renovate/how-long-does-it-take-to-renovate-in-NYC) gives these typical figures:
+
+| Project | Active construction | Start to finish |
+|---|---|---|
+| Co-op or condo apartment | 4 to 6 months | About 12 months |
+| Brownstone | 6 to 8 months | 12 months or more |
+| Kitchen | 10 to 12 weeks | About 6 months |
+| Bathroom | 4 to 6 weeks | About 4 months |
+
+On average, about half of a 12-month renovation is design, board approval and DOB permits, and that phase alone takes at least 2 to 4 months. Getting drawings and the alteration package right the first time is the cheapest way to shorten the job.
 
 ## How to build a budget that holds
 
@@ -117,6 +158,14 @@ Brick Underground recommends at least 15 percent over the original estimate, plu
 ### Do permits and building approvals add to the cost?
 
 Yes. DOB filings, design and expediter fees, and in co-ops and condos, board review fees, supervision fees, deposits and insurance requirements all add to the total. Your contractor must give you a written permit disclosure before you sign, so you know who is pulling what.
+
+### How much does it cost to renovate a two-bedroom apartment in NYC?
+
+At published NYC averages, a 1,100 sq ft two-bedroom runs about $110,000 to $220,000 for a basic renovation and $275,000 to $330,000 for a gut with mid-range materials, before design, permits, board fees and contingency.
+
+### How long does a whole house renovation take in NYC?
+
+Brick Underground puts a co-op or condo renovation at 4 to 6 months of construction and about 12 months start to finish, and a brownstone at 6 to 8 months of construction and 12 months or more overall. About half of that time is design, board approval and permits.
 
 ### Does a renovation cost more in a brownstone than an apartment?
 

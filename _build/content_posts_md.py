@@ -63,6 +63,6 @@ def load_md_posts():
             slug=slug, title=meta["title"], desc=meta["description"], date=date,
             hero=meta.get("hero") or "vaulted-scaffolding",
             services=[x.strip() for x in meta.get("services", "renovations").split(",") if x.strip()],
-            intro=meta.get("intro", ""), body_html=html, sections=[],
+            intro=meta.get("intro", ""), updated=meta.get("updated", date), body_html=html, sections=[],
         ))
     return out
