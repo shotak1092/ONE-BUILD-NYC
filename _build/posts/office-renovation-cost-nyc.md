@@ -1,7 +1,8 @@
 ---
-title: "Office Renovation Cost in NYC: 2026 Budget Guide"
+title: "Office Renovation Cost in NYC (2026): Per Square Foot Guide"
 description: What an office renovation costs in NYC in 2026, what the published benchmarks include and leave out, what drives the price, and how to set a contingency.
 date: 2026-11-26
+updated: 2026-12-17
 hero: conference-projection
 services: commercial, renovations, electrical, plumbing, lighting-control
 intro: Office renovation budgets in New York usually go wrong in the gap between the construction number and the real total. Design fees, filings, cabling, A/V, furniture and the move all sit outside a construction price, and in Manhattan or Brooklyn office buildings, work-hour limits and landlord requirements add their own cost. This guide covers what the published 2026 benchmarks say, what they leave out, what moves the price and how to hold a realistic contingency.
@@ -104,6 +105,10 @@ Most office budgets fail in the gaps between trades. Plumbing is priced by one f
 One Build NYC runs general construction, plumbing, electrical and low-voltage work under one contract and one schedule, with one project lead. Rough-in, inspections and finishes happen in the right order, and your landlord deals with one contact and one insurance package. We work across Manhattan, Brooklyn, Queens and Staten Island, plus Long Island and Westchester, and hold NYC Home Improvement Contractor License #621290.
 
 Start with our [commercial build-out services](/services/commercial/), or call (888) 781-7547 or email info@onebuildnyc.com to book a walkthrough with all four trades at the table. For residential projects, see our guides to [gut renovation cost in NYC](/blog/cost-of-gut-renovation-nyc/) and [how to hire a licensed renovation contractor](/blog/licensed-renovation-contractor-nyc/).
+
+## Renovating a home office instead?
+
+This guide covers commercial space. For a home office in an apartment or house, including national per-room costs and what to wire for video calls, see our [home office renovation cost guide](/blog/home-office-renovation-cost-nyc/).
 
 ## FAQ
 

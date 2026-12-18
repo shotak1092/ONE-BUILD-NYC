@@ -45,7 +45,7 @@ Multiplying those published per-foot ranges by common NYC home sizes gives a sta
 | Three-bedroom | 1,500 sq ft | $150,000 to $300,000 | $375,000 to $450,000 |
 | Brownstone | 3,200 sq ft | $320,000 to $640,000 | $800,000 to $960,000 |
 
-Another quick check comes from Bolster, an NYC design-build firm writing in [Brick Underground](https://www.brickunderground.com/improve/bolster/how-to-use-property-value-to-calculate-cost-gut-renovation-nyc): on its data, a full gut in NYC tends to run about 50 percent of the home's value, and a partial or cosmetic renovation at least 10 percent. If your per-foot math and the home-value check land far apart, revisit the scope.
+Another quick check comes from Bolster, an NYC design-build firm writing in [Brick Underground](https://www.brickunderground.com/improve/bolster/how-to-use-property-value-to-calculate-cost-gut-renovation-nyc): on its data, a full gut in NYC tends to run about 50 percent of the home's value, and a partial or cosmetic renovation at least 10 percent. If your per-foot math and the home-value check land far apart, revisit the scope. For apartment-specific numbers, see our [condo gut renovation guide](/blog/condo-gut-renovation-nyc/), and for houses and co-ops in Queens, [gut renovation in Queens](/blog/gut-renovation-queens/).
 
 ## Cosmetic, mid-range or gut: decide the scope first
 

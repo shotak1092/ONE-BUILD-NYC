@@ -158,6 +158,10 @@ That's why One Build NYC puts general construction, plumbing, electrical, and lo
 
 If you're planning a gut in [Manhattan](/areas/manhattan/), [Brooklyn](/areas/brooklyn/), [Queens](/areas/queens/), [Staten Island](/areas/staten-island/), Long Island or Westchester, we'll walk your space, review your building's requirements and put a clear scope in writing. See [our work](/work/), call (888) 781-7547 or email info@onebuildnyc.com.
 
+## By building type and borough
+
+For condo-specific approvals, fees and timelines, see our [condo gut renovation guide](/blog/condo-gut-renovation-nyc/). For attached houses, co-ops and condos in Queens, see [gut renovation in Queens](/blog/gut-renovation-queens/).
+
 ## FAQ
 
 ### How much does it cost to gut a 2,000 sq ft house in NYC?
