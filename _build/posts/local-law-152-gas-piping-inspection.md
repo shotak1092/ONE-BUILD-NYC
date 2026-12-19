@@ -4,7 +4,7 @@ description: Who needs a Local Law 152 gas piping inspection in NYC, which build
 date: 2026-12-19
 hero: hydronic-manifold-pumps
 services: plumbing, renovations
-intro: Local Law 152 requires most NYC buildings to have their gas piping inspected by a licensed master plumber every four years. The inspection itself is usually a day of walking hallways and basements with a gas detector. The part that costs buildings real money is what happens after - corrections with permits on a deadline, and in a small share of buildings, a gas shutoff that leaves residents without cooking gas or heat until the piping is fixed and retested. Here's who is covered, when your building is due, and how to keep a routine inspection from turning into a re-piping project.
+intro: Local Law 152 requires most NYC buildings to have their gas piping inspected by a licensed master plumber every four years. The inspection itself is a walk through hallways, basements and other common areas with a gas detector. The part that costs buildings real money is what happens after - corrections with permits on a deadline, and in a small share of buildings, a gas shutoff that leaves residents without cooking gas or heat until the piping is fixed and retested. Here's who is covered, when your building is due, and how to keep a routine inspection from turning into a re-piping project.
 ---
 ## The short answers
 
