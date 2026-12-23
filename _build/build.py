@@ -623,7 +623,7 @@ _svc = {s["slug"]: s for s in SERVICES}
 cats = "".join(f'<li><a href="/services/{k}/">{_svc[k]["name"]}</a></li>' for k in HERO_CATS)
 home = f'''<section class="hero">
 <div class="hero-collage" aria-hidden="true">
-<img src="{img("blue-kitchen-wall-opening-peninsula")}" alt="" fetchpriority="high"><img src="{img("brownstone-gut-spray-foam-bay-window")}" alt=""><img src="{img("zellige-bath-freestanding-tub")}" alt=""><img src="{img("vaulted-framing")}" alt=""><img src="{img("twin-panels-labeled-circuits")}" alt="">
+<img src="{img("blue-kitchen-wall-opening-peninsula")}" alt="" fetchpriority="high"><img src="{img("brownstone-gut-spray-foam-bay-window")}" alt=""><img src="{img("zellige-bath-freestanding-tub")}" alt=""><img src="{img("vaulted-framing")}" alt=""><img src="{img("white-oak-kitchen-quartzite-island")}" alt="">
 </div><div class="hero-veil" aria-hidden="true"></div>
 <div class="wrap"><div class="hero-inner">
 <div class="eyebrow">Design-Build · New York City</div>
@@ -654,7 +654,7 @@ home = f'''<section class="hero">
 <figure><div class="ph"><img src="{img("vaulted-finishes")}" alt="{esc(ALT["vaulted-finishes"])}" loading="lazy"></div><figcaption><b>03</b> · Finishes</figcaption></figure>
 <figure><div class="ph"><img src="{img("vaulted-feature-wall")}" alt="{esc(ALT["vaulted-feature-wall"])}" loading="lazy"></div><figcaption><b>04</b> · Feature wall</figcaption></figure>
 </div>
-{gallery(["blue-kitchen-wall-opening-peninsula","brownstone-hallway-rough-in","zellige-bath-freestanding-tub","twin-panels-labeled-circuits","white-oak-kitchen-quartzite-island","mechanical-room-water-heater-furnace"], wide=["blue-kitchen-wall-opening-peninsula"])}
+{gallery(["blue-kitchen-wall-opening-peninsula","brownstone-hallway-rough-in","zellige-bath-freestanding-tub","white-oak-kitchen-quartzite-island","onyx-shower-sauna","brownstone-gut-spray-foam-bay-window"], wide=["blue-kitchen-wall-opening-peninsula"])}
 <div style="margin-top:32px"><a class="btn btn-accent" href="/work/">See all projects</a></div>
 </div></section>
 
