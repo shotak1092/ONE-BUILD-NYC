@@ -30,14 +30,14 @@ SERVICES = [
   gallery=["oak-stair-runner-iron-railing","double-height-great-room","grid-glass-shower-farmhouse-sink","mirror-tv-linear-fireplace","loft-oak-bookcase-shades","slat-wall-fireplace-speakers","oak-wardrobe-tile-wall","platform-room-pendants","oak-panel-wall-cabinet","walk-in-closet-led","vaulted-framing","vaulted-scaffolding","vaulted-finishes","vaulted-feature-wall","brick-loft-before","brick-loft-kitchen","addition-framing","addition-exterior","addition-interior","composite-deck","deck-paver-patio","paver-patio","protected-job-site"]),
  dict(slug="kitchens", name="Kitchens", kicker="Kitchen Remodeling",
   title="Kitchen Remodeling Contractor in NYC",
-  hero="glass-house-kitchen",
+  hero="blue-kitchen-wall-opening-peninsula",
   short="Layout, cabinetry, plumbing, appliance circuits and lighting, built as one job.",
   intro="A kitchen touches every trade at once: gas and water lines, dedicated appliance circuits, venting, under-cabinet and scene lighting, and often built-in audio. We plan all of it on day one so the walls only get closed once.",
   includes=["Layout and cabinetry installation","Countertops, backsplash and tile","Sink, dishwasher, gas and water lines","Dedicated appliance circuits and panel work","Recessed, under-cabinet and pendant lighting","Lighting control scenes and keypads","Built-in ceiling speakers","Laundry and pantry build-outs"],
   gallery=["blue-kitchen-wall-opening-peninsula","white-oak-kitchen-quartzite-island","blue-kitchen-range-wall-pendants","white-oak-kitchen-island-pendants","blue-kitchen-peninsula-stools","blue-kitchen-fridge-range-glass-uppers","white-oak-kitchen-wide","blue-kitchen-toe-kick-lighting","blue-kitchen-lit-glass-cabinets","blue-kitchen-galley-window-shade","blue-kitchen-peninsula-stools-front","oak-kitchen-waterfall-island","oak-wet-bar-wine-fridge","condo-kitchen-peninsula-stools","condo-kitchen-open-living","kitchen-rough-in-blocking","blue-shaker-kitchen-waterfall-peninsula","white-slab-kitchen-peninsula","white-slab-kitchen-front","white-shaker-pantry-wall","glass-house-kitchen","gray-shaker-kitchen","white-shaker-kitchen","brick-loft-kitchen","beamed-kitchen","kitchen-laundry-after","brick-loft-before"]),
  dict(slug="bathrooms", name="Bathrooms", kicker="Bathroom Remodeling",
   title="Bathroom Remodeling Contractor in NYC",
-  hero="double-vanity-marble-shower",
+  hero="zellige-bath-freestanding-tub",
   short="Full gut to finish: tile, fixtures, glass, lighting and ventilation.",
   intro="From compact co-op baths to marble primary suites, we take bathrooms down to the studs and rebuild them with licensed plumbing, proper waterproofing and lighting that actually works at the mirror.",
   includes=["Full demolition and waterproofing","Walk-in showers, tubs and glass enclosures","Wall and floor tile, niches and benches","Vanities, medicine cabinets and mirrors","Licensed plumbing and fixture installation","Vanity, shower and recessed lighting","Exhaust fans and GFCI circuits","Smart toilets, heated floors and in-ceiling speakers"],
@@ -51,14 +51,14 @@ SERVICES = [
   gallery=["blue-kitchen-wall-opening-peninsula","brownstone-gut-spray-foam-bay-window","brownstone-hallway-rough-in","panel-rough-in-steel-studs","kitchen-rough-in-blocking","basement-theater-framing","high-rise-prewire-protected","zellige-bath-freestanding-tub","oak-wardrobe-tile-wall","walk-in-closet-led","vaulted-framing","brownstone-rough-in","steel-stud-rough-in","framing-rough-in","ceiling-rough-in","drywall-low-voltage","vaulted-scaffolding","vaulted-finishes","vaulted-feature-wall","kitchen-laundry-after","protected-job-site"]),
  dict(slug="plumbing", name="Plumbing", kicker="Licensed Plumbers",
   title="Licensed Plumbing in NYC",
-  hero="marble-shower",
+  hero="mechanical-room-water-heater-furnace",
   short="Licensed in New York. Kitchen and bath rough-in, fixtures, gas and water heaters.",
   intro="Our plumbing is done by licensed New York plumbers, permitted and inspected. Because they work on the same schedule as the rest of the crew, rough-in is finished before tile and drywall, not squeezed in after.",
   includes=["Kitchen and bathroom rough-in","Supply and drain line replacement","Shower valves, tubs and fixtures","Gas lines for ranges and appliances","Water heaters","Washer and laundry hookups","Permits and DOB filings","Leak repairs and upgrades"],
   gallery=["mechanical-room-water-heater-furnace","basement-furnace-mechanical-room","hydronic-manifold-pumps","wall-hung-navien-units","zellige-double-vanity","framing-rough-in","marble-shower","onyx-shower-sauna","walk-in-glass-shower","black-fixture-tub","greek-key-shower","soaking-tub","subway-window-shower","kitchen-laundry-after"]),
  dict(slug="electrical", name="Electrical", kicker="Licensed Electricians",
   title="Licensed Electricians in NYC",
-  hero="shade-power-panels",
+  hero="twin-panels-labeled-circuits",
   short="Licensed in New York. Panels, circuits, lighting, dedicated lines and permits.",
   intro="Licensed New York electricians handle panels, new circuits and every line that feeds the lighting, shades and AV, so power and control are designed as one system instead of patched together.",
   includes=["Panel upgrades and new circuits","Dedicated lines for appliances and equipment","Recessed, track and cove lighting","Lighting control and dimming panels","Shade power and motor circuits","Outdoor and landscape lighting power","EV charger circuits","Permits, filings and inspections"],
@@ -106,6 +106,10 @@ SERVICES = [
   includes=["Interior build-outs and renovations","Licensed electrical and plumbing","Network, Wi-Fi and structured cabling","Security cameras and remote viewing","Conference rooms and video calling","Background music and paging","Digital signage, displays and LED walls","Live streaming and broadcast for churches and events"],
   gallery=["video-intercom-door","boardroom-av","digital-pricing-displays","slat-wall-camera-monitor","slat-wall-install","display-wall-install","conference-displays","conference-projection","corner-cameras-conduit","camera-conduit-brick","cable-headend-rack","lounge-bar","led-wall-lounge","led-theater-lounge","electrical-panel-drivers"]),
 ]
+CORE_SLUGS = ["renovations", "kitchens", "bathrooms", "gut-renovations", "plumbing", "electrical", "commercial"]
+SYSTEM_SLUGS = ["smart-home", "window-treatments", "lighting-control", "home-theater", "led-walls"]
+CORE_SERVICES = [x for k in CORE_SLUGS for x in SERVICES if x["slug"] == k]
+SYSTEM_SERVICES = [x for k in SYSTEM_SLUGS for x in SERVICES if x["slug"] == k]
 SVC = {s["slug"]: s for s in SERVICES}
 
 ALT = {
@@ -340,8 +344,8 @@ def ld_json():
     return '<script type="application/ld+json">'+json.dumps(data)+'</script>'
 
 def header(active):
-    svc_links = "".join(f'<a href="/services/{s["slug"]}/">{s["name"]}</a>' for s in SERVICES)
-    mob_svc = "".join(f'<a class="sub" href="/services/{s["slug"]}/">{s["name"]}</a>' for s in SERVICES)
+    svc_links = "".join(f'<a href="/services/{s["slug"]}/">{s["name"]}</a>' for s in CORE_SERVICES) + '<a href="/services/pre-wire-systems/">Pre-Wire &amp; Systems</a>'
+    mob_svc = "".join(f'<a class="sub" href="/services/{s["slug"]}/">{s["name"]}</a>' for s in CORE_SERVICES) + '<a class="sub" href="/services/pre-wire-systems/">Pre-Wire &amp; Systems</a>'
     area_links = "".join(f'<a href="/areas/{a["slug"]}/">{a["name"]}</a>' for a in AREAS_LIST)
     mob_area = "".join(f'<a class="sub" href="/areas/{a["slug"]}/">{a["name"]}</a>' for a in AREAS_LIST)
     def cur(k): return ' aria-current="page"' if active == k else ''
@@ -619,7 +623,7 @@ _svc = {s["slug"]: s for s in SERVICES}
 cats = "".join(f'<li><a href="/services/{k}/">{_svc[k]["name"]}</a></li>' for k in HERO_CATS)
 home = f'''<section class="hero">
 <div class="hero-collage" aria-hidden="true">
-<img src="{img("glass-house-kitchen")}" alt="" fetchpriority="high"><img src="{img("shades-dining-glass")}" alt=""><img src="{img("brass-zellige-bathroom")}" alt=""><img src="{img("vaulted-framing")}" alt=""><img src="{img("walnut-media-wall")}" alt="">
+<img src="{img("blue-kitchen-wall-opening-peninsula")}" alt="" fetchpriority="high"><img src="{img("brownstone-gut-spray-foam-bay-window")}" alt=""><img src="{img("zellige-bath-freestanding-tub")}" alt=""><img src="{img("vaulted-framing")}" alt=""><img src="{img("twin-panels-labeled-circuits")}" alt="">
 </div><div class="hero-veil" aria-hidden="true"></div>
 <div class="wrap"><div class="hero-inner">
 <div class="eyebrow">Design-Build · New York City</div>
@@ -638,7 +642,8 @@ home = f'''<section class="hero">
 
 <section class="section"><div class="wrap">
 <div class="section-head"><div class="eyebrow">Services</div><h2 class="h2">Every trade your project needs. All licensed. All in-house.</h2></div>
-{svc_cards()}
+{svc_cards(CORE_SERVICES)}
+<p style="margin-top:28px"><a href="/services/pre-wire-systems/" style="color:var(--accent);font-weight:700">Pre-wire &amp; systems built into your renovation: smart home, shades, lighting control, home theater →</a></p>
 </div></section>
 
 <section class="section alt"><div class="wrap">
@@ -649,7 +654,7 @@ home = f'''<section class="hero">
 <figure><div class="ph"><img src="{img("vaulted-finishes")}" alt="{esc(ALT["vaulted-finishes"])}" loading="lazy"></div><figcaption><b>03</b> · Finishes</figcaption></figure>
 <figure><div class="ph"><img src="{img("vaulted-feature-wall")}" alt="{esc(ALT["vaulted-feature-wall"])}" loading="lazy"></div><figcaption><b>04</b> · Feature wall</figcaption></figure>
 </div>
-{gallery(["led-wall-lounge","double-vanity-marble-shower","private-theater","brick-loft-kitchen","black-white-smart-bath","kitchen-laundry-after"], wide=["led-wall-lounge"])}
+{gallery(["blue-kitchen-wall-opening-peninsula","brownstone-hallway-rough-in","zellige-bath-freestanding-tub","twin-panels-labeled-circuits","white-oak-kitchen-quartzite-island","mechanical-room-water-heater-furnace"], wide=["blue-kitchen-wall-opening-peninsula"])}
 <div style="margin-top:32px"><a class="btn btn-accent" href="/work/">See all projects</a></div>
 </div></section>
 
@@ -666,7 +671,7 @@ home = f'''<section class="hero">
 </div></section>
 {cta()}'''
 page("/", "Design-Build Renovation Contractor in NYC | One Build NYC",
-     "Design-build renovation in NYC, Long Island and Westchester: licensed contractors, plumbers and electricians under one contract. Call (888) 781-7547.", home, og="glass-house-kitchen", extra_ld=[faq_ld([FAQS[i] for i in HOME_FAQ])])
+     "Design-build renovation in NYC, Long Island and Westchester: licensed contractors, plumbers and electricians under one contract. Call (888) 781-7547.", home, og="blue-kitchen-wall-opening-peninsula", extra_ld=[faq_ld([FAQS[i] for i in HOME_FAQ])])
 
 # ---------------------------------------------------------------- services index
 IDX_FAQ = [FAQS[0], FAQS[3], FAQS[8], PLANNING_FAQS[10]]
@@ -681,7 +686,8 @@ idx = f'''<section class="page-hero"><img src="{img("vaulted-feature-wall")}" al
 <h2 class="h2">Why every trade is under one roof.</h2>
 <p class="lead" style="margin:0">Most renovations need four kinds of work at once: construction, plumbing, electrical and low voltage. When each comes from a different company, the gaps between them are where schedules slip and walls get opened twice. At One Build NYC those trades are one team working from one scope, so a kitchen comes with its circuits and lighting planned, a bathroom with its plumbing permitted and inspected, and a gut renovation with every wire in the wall before drywall.</p>
 <p class="lead" style="margin:0">Start with the service closest to your project. Most jobs end up using several of them, and they are all priced in one proposal.</p></div>
-{svc_cards()}
+{svc_cards(CORE_SERVICES)}
+<div class="article-cta" style="margin-top:36px"><b>Pre-wire &amp; systems</b><span>Smart home, motorized shades, lighting control, home theater and LED walls, framed and wired during construction.</span><div class="btn-row"><a class="btn btn-line" href="/services/pre-wire-systems/">See pre-wire &amp; systems</a></div></div>
 <div class="article-cta" style="margin-top:36px"><b>Renovating in a co-op or condo?</b><span>Board packages, alteration agreements, insurance certificates and DOB filings, handled for you.</span><div class="btn-row"><a class="btn btn-accent" href="/services/co-op-condo-renovation/">Co-op &amp; condo renovation</a></div></div>
 <div style="margin-top:36px"><div class="eyebrow" style="margin-bottom:12px">Popular projects</div><div class="btn-row">{"".join(f'<a class="btn btn-line btn-sm" href="{L["path"]}">{esc(L["title"])}</a>' for L in LANDINGS)}</div></div>
 </div></section>
@@ -691,6 +697,19 @@ idx = f'''<section class="page-hero"><img src="{img("vaulted-feature-wall")}" al
 </div></section>
 {cta()}'''
 page("/services/", "Renovation Services in NYC | One Build NYC", "Renovations, kitchens, bathrooms, gut renovations, plumbing, electrical, smart home, shades and home theater in NYC, Long Island and Westchester.", idx, extra_ld=[faq_ld(IDX_FAQ)])
+
+SYS_PAGE = f'''<section class="page-hero"><img src="{img("brownstone-hallway-rough-in")}" alt="" fetchpriority="high"><div class="wrap">
+<div class="crumbs"><a href="/">Home</a> / <a href="/services/">Services</a> / Pre-Wire &amp; Systems</div><div class="eyebrow">Pre-Wire &amp; Systems</div>
+<h1>Pre-wire and systems, built in during construction.</h1><p>The framing, backing, conduit and wiring for smart home, shades, lighting control and theaters, done while the walls are open.</p></div></section>
+<section class="section"><div class="wrap">
+<div style="display:flex;flex-direction:column;gap:18px;max-width:860px;margin-bottom:44px">
+<h2 class="h2">Get the wiring in before the drywall goes up.</h2>
+<p class="lead" style="margin:0">The cheapest time to run a shade wire, a keypad box or a speaker line is when the studs are still open. On our renovations, the construction crew frames shade pockets, adds blocking for TVs and screens, and pulls the low-voltage wiring on the same schedule as plumbing and electrical rough-in. Nothing gets opened up twice.</p>
+<p class="lead" style="margin:0">The equipment, programming and system work is handled by our partner, NYC Shades &amp; Lights. One Build builds the room; they install and set up the system.</p></div>
+{svc_cards(SYSTEM_SERVICES)}
+</div></section>
+{cta()}'''
+page("/services/pre-wire-systems/", "Smart Home & Shade Pre-Wire in NYC | One Build NYC", "Shade pockets, keypad boxes, speaker and network wiring framed and pulled during your NYC renovation, before drywall. Call (888) 781-7547.", SYS_PAGE)
 
 def _bname(slug): return next(x["name"] for x in AREAS_LIST if x["slug"] == slug)
 def boro_section(svc):
@@ -804,7 +823,7 @@ for s in SERVICES:
 
 # ---------------------------------------------------------------- work
 baths = SVC["bathrooms"]["gallery"]
-work = f'''<section class="page-hero"><img src="{img("led-wall-lounge")}" alt="" fetchpriority="high"><div class="wrap">
+work = f'''<section class="page-hero"><img src="{img("blue-kitchen-wall-opening-peninsula")}" alt="" fetchpriority="high"><div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / Our Work</div><div class="eyebrow">Our Work</div>
 <h1>From open walls to finished rooms.</h1><p>Real projects, photographed on site, from rough-in to handoff.</p></div></section>
 <section class="section"><div class="wrap" style="max-width:900px;display:flex;flex-direction:column;gap:18px">
@@ -869,7 +888,7 @@ work = f'''<section class="page-hero"><img src="{img("led-wall-lounge")}" alt=""
 </div></section>
 {cta()}'''
 page("/work/", "Renovation Projects: Before & After | One Build NYC",
-     "Before and after renovation, kitchen, bathroom, home theater and outdoor projects by One Build NYC in New York City, Long Island and Westchester.", work, active="work", og="led-wall-lounge", extra_ld=video_ld(VIDEOS) + [faq_ld(WORK_FAQ)])
+     "Before and after renovation, kitchen, bathroom, home theater and outdoor projects by One Build NYC in New York City, Long Island and Westchester.", work, active="work", og="blue-kitchen-wall-opening-peninsula", extra_ld=video_ld(VIDEOS) + [faq_ld(WORK_FAQ)])
 
 # ---------------------------------------------------------------- process
 proc = f'''<section class="page-hero"><img src="{img("ceiling-rough-in")}" alt="" fetchpriority="high"><div class="wrap">
