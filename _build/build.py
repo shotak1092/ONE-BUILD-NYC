@@ -623,7 +623,7 @@ _svc = {s["slug"]: s for s in SERVICES}
 cats = "".join(f'<li><a href="/services/{k}/">{_svc[k]["name"]}</a></li>' for k in HERO_CATS)
 home = f'''<section class="hero">
 <div class="hero-collage" aria-hidden="true">
-<img src="{img("blue-kitchen-wall-opening-peninsula")}" alt="" fetchpriority="high"><img src="{img("brownstone-gut-spray-foam-bay-window")}" alt=""><img src="{img("zellige-bath-freestanding-tub")}" alt=""><img src="{img("vaulted-framing")}" alt=""><img src="{img("white-oak-kitchen-quartzite-island")}" alt="">
+<img src="{img("glass-house-kitchen")}" alt="" fetchpriority="high"><img src="{img("shades-dining-glass")}" alt=""><img src="{img("brass-zellige-bathroom")}" alt=""><img src="{img("vaulted-framing")}" alt=""><img src="{img("walnut-media-wall")}" alt="">
 </div><div class="hero-veil" aria-hidden="true"></div>
 <div class="wrap"><div class="hero-inner">
 <div class="eyebrow">Design-Build · New York City</div>
