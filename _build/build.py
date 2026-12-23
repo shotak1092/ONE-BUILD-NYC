@@ -7,6 +7,7 @@ from content_seo import FAQS, AREAS_LIST, SVC_FAQS, HOME_FAQ, PLANNING_FAQS, BOR
 from content_blog import POSTS
 from content_hoods import HOODS, GALLERY as HOOD_GALLERY, COOP_FAQ
 from content_posts_md import load_md_posts
+from content_landing import LANDINGS
 POSTS = sorted(POSTS + load_md_posts(), key=lambda x: x["date"], reverse=True)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -380,18 +381,64 @@ def footer():
 <div class="chakra-strip" aria-hidden="true" style="display:flex;justify-content:center;padding:22px 0 4px;opacity:.35"><img src="/images/chakra-strip.svg" alt="" width="280" height="44" loading="lazy" style="width:280px;max-width:70vw;height:auto"></div>
 </div></footer>'''
 
-def page(path, title, desc, body, active="", og=None, extra_ld=None, minimal=False):
+# <title> overrides for pages whose natural title runs past 60 characters
+SEO_TITLES = {
+ '/blog/80-percent-carpet-rule-floor-soundproofing/': 'The 80% Carpet Rule & Floor Soundproofing in NYC',
+ '/blog/apartment-wood-flooring-nyc/': 'Apartment Wood Flooring in NYC: Solid vs. Engineered',
+ '/blog/bathroom-ventilation-installation-nyc/': 'Bathroom Ventilation in NYC: Sizing, Ducting & Code',
+ '/blog/con-ed-service-upgrade-nyc/': 'Con Ed Service Upgrades for NYC Brownstones',
+ '/blog/condo-renovation-contractor-nyc/': 'Condo Renovation Contractor NYC: How to Hire One',
+ '/blog/contractor-payment-schedule-nyc/': 'Contractor Payment Schedules in NYC: What the Law Allows',
+ '/blog/hand-painted-murals-chinoiserie/': 'Hand-Painted Chinoiserie & Murals vs Wallpaper',
+ '/blog/home-theater-contractor-nyc/': 'Home Theater Contractor in NYC: What to Hire',
+ '/blog/home-theater-soundproofing/': 'Home Theater Soundproofing in NYC: What Works',
+ '/blog/kitchen-lighting-installation-nyc/': 'Kitchen Lighting Installation in NYC: Planning & Permits',
+ '/blog/local-law-152-gas-piping-inspection/': 'Local Law 152 Gas Piping Inspections: NYC Owner Guide',
+ '/blog/nyc-bathroom-renovation-cost/': 'NYC Bathroom Renovation Cost in 2026',
+ '/blog/nyc-co-op-condo-renovation-alteration-process/': 'NYC Co-op & Condo Alteration Process Explained',
+ '/blog/removing-wall-nyc-apartment/': 'Removing a Wall in an NYC Apartment: Permits & Board',
+ '/blog/surround-sound-installation-nyc/': 'Surround Sound Installation in NYC: Wiring & Placement',
+ '/blog/venetian-plaster-nyc/': 'Venetian Plaster in NYC Apartments: Where It Works',
+ '/blog/walk-in-shower-remodel-nyc/': 'Walk-In Shower Remodel in NYC: Cost & Building Rules',
+ '/blog/washer-dryer-nyc-apartment/': 'Washer & Dryer in an NYC Apartment: Building Rules',
+ '/blog/whole-house-renovation-cost-nyc/': 'House Renovation Cost in NYC (2026): Per Sq Ft',
+}
+def fit_title(t, path):
+    if path in SEO_TITLES: return SEO_TITLES[path]
+    if len(t) <= 60: return t
+    base = t[:-len(" | One Build NYC")] if t.endswith(" | One Build NYC") else t
+    if len(base) + 12 <= 60: return base + " | One Build"
+    if len(base) <= 60: return base
+    LONG_TITLES.append((path, t))
+    return t
+LONG_TITLES = []
+def fit_desc(d):
+    d = " ".join(d.split())
+    if len(d) <= 155: return d
+    sents = re.split(r"(?<=[.!?])\s+", d)
+    out = ""
+    for x in sents:
+        if len((out + " " + x).strip()) <= 155: out = (out + " " + x).strip()
+        else: break
+    if len(out) >= 90: return out
+    cut = d[:154].rsplit(" ", 1)[0].rstrip(",;:")
+    return cut + "…"
+
+def page(path, title, desc, body, active="", og=None, extra_ld=None, minimal=False, noindex=False):
+    crumb_title = title
+    title = fit_title(title, path)
+    desc = fit_desc(desc)
     canon = DOMAIN + path
     ogimg = DOMAIN + img(og or "glass-house-kitchen")
     lds = list(extra_ld or [])
-    lds.append(breadcrumb_ld(path, title))
+    lds.append(breadcrumb_ld(path, crumb_title))
     extra = "".join('<script type="application/ld+json">' + json.dumps(x) + '</script>' for x in lds)
     doc = f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-{'<meta name="robots" content="noindex,follow">' if minimal else ""}<link rel="canonical" href="{canon}">
+{'<meta name="robots" content="noindex,follow">' if (minimal or noindex) else ""}<link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{ogimg}">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#2E2B27">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -444,6 +491,18 @@ def breadcrumb_ld(path, title):
         name = SEG_NAMES.get(seg) or title.split(" | ")[0]
         items.append({"@type":"ListItem","position":i + 2,"name":name,"item":DOMAIN + acc + "/"})
     return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":items}
+
+def local_ld(path, place, place_type="AdministrativeArea", contained=None):
+    """HomeAndConstructionBusiness scoped to the place a page is about."""
+    area = {"@type": place_type, "name": place}
+    if contained: area["containedInPlace"] = {"@type": "AdministrativeArea", "name": contained}
+    return {"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","@id":DOMAIN + path + "#business",
+            "name":"One Build NYC","url":DOMAIN + path,"telephone":"+1-888-781-7547","email":EMAIL,
+            "image":DOMAIN + img("glass-house-kitchen"),"areaServed":area,
+            "parentOrganization":{"@type":"Organization","name":"ISL Progress Inc."},
+            "description":f"Design-build renovation contractor serving {place}: licensed contractors, plumbers, electricians and automation specialists under one contract."}
+BORO_FULL = {"manhattan":"Manhattan, New York, NY","brooklyn":"Brooklyn, New York, NY","queens":"Queens, New York, NY",
+             "staten-island":"Staten Island, New York, NY","long-island":"Long Island, NY","westchester":"Westchester County, NY"}
 
 def service_ld(s):
     return {"@context":"https://schema.org","@type":"Service","name":s["name"],"serviceType":s["kicker"],
@@ -607,16 +666,31 @@ home = f'''<section class="hero">
 </div></section>
 {cta()}'''
 page("/", "Design-Build Renovation Contractor in NYC | One Build NYC",
-     "Design-build renovation in New York City, Long Island and Westchester. Licensed contractors, plumbers, electricians and automation under one contract. Call (888) 781-7547.", home, og="glass-house-kitchen", extra_ld=[faq_ld([FAQS[i] for i in HOME_FAQ])])
+     "Design-build renovation in NYC, Long Island and Westchester: licensed contractors, plumbers and electricians under one contract. Call (888) 781-7547.", home, og="glass-house-kitchen", extra_ld=[faq_ld([FAQS[i] for i in HOME_FAQ])])
 
 # ---------------------------------------------------------------- services index
+IDX_FAQ = [FAQS[0], FAQS[3], FAQS[8], PLANNING_FAQS[10]]
+PROC_FAQ = [FAQS[2], FAQS[6], FAQS[9], PLANNING_FAQS[1], PLANNING_FAQS[3]]
+CONTACT_FAQ = [FAQS[12], FAQS[7], FAQS[10], FAQS[11], PLANNING_FAQS[9]]
+WORK_FAQ = [PLANNING_FAQS[5], PLANNING_FAQS[4], PLANNING_FAQS[8], FAQS[3]]
 idx = f'''<section class="page-hero"><img src="{img("vaulted-feature-wall")}" alt="" fetchpriority="high"><div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / Services</div><div class="eyebrow">Services</div>
 <h1>Every trade, one contract.</h1><p>Renovation, plumbing, electrical and technology, planned together and built by one crew.</p></div></section>
-<section class="section"><div class="wrap">{svc_cards()}
-<div class="article-cta" style="margin-top:36px"><b>Renovating in a co-op or condo?</b><span>Board packages, alteration agreements, insurance certificates and DOB filings, handled for you.</span><div class="btn-row"><a class="btn btn-accent" href="/services/co-op-condo-renovation/">Co-op &amp; condo renovation</a></div></div></div></section>
+<section class="section"><div class="wrap">
+<div style="display:flex;flex-direction:column;gap:18px;max-width:860px;margin-bottom:44px">
+<h2 class="h2">Why every trade is under one roof.</h2>
+<p class="lead" style="margin:0">Most renovations need four kinds of work at once: construction, plumbing, electrical and low voltage. When each comes from a different company, the gaps between them are where schedules slip and walls get opened twice. At One Build NYC those trades are one team working from one scope, so a kitchen comes with its circuits and lighting planned, a bathroom with its plumbing permitted and inspected, and a gut renovation with every wire in the wall before drywall.</p>
+<p class="lead" style="margin:0">Start with the service closest to your project. Most jobs end up using several of them, and they are all priced in one proposal.</p></div>
+{svc_cards()}
+<div class="article-cta" style="margin-top:36px"><b>Renovating in a co-op or condo?</b><span>Board packages, alteration agreements, insurance certificates and DOB filings, handled for you.</span><div class="btn-row"><a class="btn btn-accent" href="/services/co-op-condo-renovation/">Co-op &amp; condo renovation</a></div></div>
+<div style="margin-top:36px"><div class="eyebrow" style="margin-bottom:12px">Popular projects</div><div class="btn-row">{"".join(f'<a class="btn btn-line btn-sm" href="{L["path"]}">{esc(L["title"])}</a>' for L in LANDINGS)}</div></div>
+</div></section>
+<section class="section alt"><div class="wrap" style="max-width:900px">
+<div class="section-head"><div class="eyebrow">Questions &amp; Answers</div><h2 class="h2">Before you choose a service.</h2></div>
+{faq_html(IDX_FAQ)}
+</div></section>
 {cta()}'''
-page("/services/", "Services | One Build NYC", "Renovations, kitchens, bathrooms, gut renovations, plumbing, electrical, smart home, window treatments, lighting control and home theater in New York City, Long Island and Westchester.", idx)
+page("/services/", "Renovation Services in NYC | One Build NYC", "Renovations, kitchens, bathrooms, gut renovations, plumbing, electrical, smart home, shades and home theater in NYC, Long Island and Westchester.", idx, extra_ld=[faq_ld(IDX_FAQ)])
 
 def _bname(slug): return next(x["name"] for x in AREAS_LIST if x["slug"] == slug)
 def boro_section(svc):
@@ -635,7 +709,48 @@ def area_svc_section(b):
     return f'''<section class="section"><div class="wrap">
 <div class="section-head"><div class="eyebrow">Kitchens &amp; bathrooms</div><h2 class="h2">Kitchen and bathroom remodeling in {bn}.</h2></div>
 <div class="points" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">{cards}</div>
+{area_landing_links(b)}
 </div></section>'''
+
+def svc_desc(s):
+    for tail in (" Licensed trades, one contract. Call (888) 781-7547.", " One contract. Call (888) 781-7547.", " Call (888) 781-7547.", ""):
+        d = s["short"] + tail
+        if len(d) <= 155: return d
+    return s["short"]
+
+def svc_detail_section(s):
+    det = SVC_DETAIL.get(s["slug"])
+    paras = "".join(f'<p class="lead" style="margin:0">{esc(x)}</p>' for x in det[1]) if det else ""
+    head = f'<div style="display:flex;flex-direction:column;gap:18px;max-width:860px;margin-bottom:44px"><h2 class="h2">{esc(det[0])}</h2>{paras}</div>' if det else ""
+    links = area_landing_links(None, s["slug"])
+    return f'''<section class="section alt"><div class="wrap">
+{head}<div class="section-head"><div class="eyebrow">How it runs</div><h2 class="h2">{esc(s["name"])}, start to finish.</h2></div>
+{STEPS}
+{links}
+</div></section>'''
+
+def area_landing_links(b, svc=None):
+    """Links to the borough/service landing pages that apply to borough b (or service svc)."""
+    bn = {x["slug"]: x["name"] for x in AREAS_LIST}.get(b)
+    hits = [L for L in LANDINGS if (b and bn in L["area"] and len(L["area"]) == 1) or (svc and L["svc"] == svc)]
+    if not hits: return ""
+    links = "".join(f'<a class="btn btn-line btn-sm" href="{L["path"]}">{esc(L["title"])}</a>' for L in hits)
+    return f'<div style="margin-top:28px"><div class="eyebrow" style="margin-bottom:12px">Popular projects</div><div class="btn-row">{links}</div></div>'
+
+SVC_DETAIL = {
+ "renovations": ("How a renovation runs with one crew.", [
+  "Every renovation starts with one walkthrough where the carpenter, plumber, electrician and low-voltage lead look at the space with you. From that visit you get one written proposal with the scope broken out by trade and a schedule that shows when each trade is on site.",
+  "Demolition is followed by rough-in for every trade at once, so plumbing, electrical and wiring for lighting, shades, audio and network are in the walls before inspections. Only after inspections do drywall, flooring, tile, millwork and paint go in. One project lead runs that sequence and is the person you call from start to finish, whether the job is one room, a full floor or an addition with a deck and patio outside."]),
+ "plumbing": ("Plumbing that keeps pace with the rest of the job.", [
+  "On most renovations the plumber is a subcontractor who shows up when the schedule allows, and tile or drywall waits. Our licensed New York plumbers work on the same schedule as the construction crew, so supply, drain, vent and gas rough-in is finished and inspected before anything is closed up.",
+  "In older buildings, opening a wall often turns up galvanized supply lines or cast-iron drains near the end of their life. When that happens we show you what we found and price the fix before it's done. Permits and Department of Buildings filings are made by our licensed plumbers under their own licenses, and in co-ops and condos we coordinate riser shutdowns and work hours with the building."]),
+ "electrical": ("Power and control designed as one system.", [
+  "Electrical work on a renovation is more than outlets. A new kitchen needs dedicated appliance circuits, a bathroom needs GFCI protection and a properly vented fan, and lighting control, motorized shades and AV all need power in the right place before the walls close. Our licensed New York electricians plan those circuits with the layout instead of reacting to it.",
+  "Older apartments and houses often need a panel upgrade to carry modern loads, especially when gas cooking is replaced with induction or an EV charger is added. We check the capacity, file the permits with the Department of Buildings, and coordinate with the building or the utility when the service itself has to change."]),
+ "commercial": ("Built to open on a date.", [
+  "A commercial space has a lease clock running and an opening date that doesn't move. We build out the interior, run the electrical and plumbing, and install the systems the business depends on in the same sequence, so the network, cameras, displays and audio are tested before the doors open rather than after.",
+  "Because the low-voltage side is in-house, structured cabling, Wi-Fi, conference rooms, background music, digital signage and LED walls are planned with the build-out instead of added by a separate vendor later. Retail stores, offices, restaurants, dispensaries and houses of worship each get one contract, one schedule and one point of contact, with everything handed over documented."]),
+}
 
 # ---------------------------------------------------------------- service pages
 for s in SERVICES:
@@ -670,6 +785,7 @@ for s in SERVICES:
 </div></section>
 
 {boro_section(s["slug"]) if s["slug"] in BORO_SVC else ""}
+{svc_detail_section(s)}
 <section class="section" style="padding:56px 0"><div class="wrap"><div class="eyebrow" style="margin-bottom:16px">{esc(s["name"])} across New York</div><div class="btn-row">{"".join(f'<a class="btn btn-line btn-sm" href="/areas/{a["slug"]}/">{a["name"]}</a>' for a in AREAS_LIST)}</div></div></section>
 
 <section class="section alt"><div class="wrap" style="max-width:900px">
@@ -684,13 +800,17 @@ for s in SERVICES:
 </div></section>
 {cta(bg=s["hero"])}'''
     page(f'/services/{s["slug"]}/', f'{s["title"]} | One Build NYC',
-         f'{s["short"]} {s["name"]} by One Build NYC: licensed trades, one contract. Call (888) 781-7547.', body, og=s["hero"], extra_ld=[service_ld(s), faq_ld(SVC_FAQS[s["slug"]])] + video_ld(videos_for(s["slug"])))
+         svc_desc(s), body, og=s["hero"], extra_ld=[service_ld(s), faq_ld(SVC_FAQS[s["slug"]])] + video_ld(videos_for(s["slug"])))
 
 # ---------------------------------------------------------------- work
 baths = SVC["bathrooms"]["gallery"]
 work = f'''<section class="page-hero"><img src="{img("led-wall-lounge")}" alt="" fetchpriority="high"><div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / Our Work</div><div class="eyebrow">Our Work</div>
 <h1>From open walls to finished rooms.</h1><p>Real projects, photographed on site, from rough-in to handoff.</p></div></section>
+<section class="section"><div class="wrap" style="max-width:900px;display:flex;flex-direction:column;gap:18px">
+<p class="lead" style="margin:0">Every photo on this page is from a One Build NYC job: co-op and condo apartments, brownstones, lofts and houses across Manhattan, Brooklyn, Queens, Staten Island, Long Island and Westchester. We show the rough-in as well as the finished rooms, because the part of a renovation you can't see after the walls close is the part that decides whether it lasts.</p>
+<p class="lead" style="margin:0">Look for the pipes, circuits, back boxes and low-voltage runs in the "before the walls close" photos. That's the work our licensed plumbers, electricians and automation team do together, on one schedule, before drywall and tile go in.</p>
+</div></section>
 {video_section(VIDEOS, heading="Projects on video.")}
 
 <section class="section"><div class="wrap">
@@ -743,15 +863,28 @@ work = f'''<section class="page-hero"><img src="{img("led-wall-lounge")}" alt=""
 <div class="block" style="margin-bottom:0"><div class="block-head"><h3>Homes &amp; outdoor</h3><span>Renovation · lighting · exterior</span></div>
 {gallery(["penthouse-river-view-shades","glass-house-kitchen","blue-shaker-kitchen-waterfall-peninsula","white-slab-kitchen-peninsula","dining-room-shades-track-lighting","sky-ceiling-led-bathroom","slat-wall-fireplace-speakers","gray-shaker-kitchen","lighting-keypad-gang","lutron-scene-keypad","video-intercom-door","brick-stair-step-lights","lit-oak-shelving","fireplace-tv-vaulted","white-shaker-kitchen","white-shaker-pantry-wall","loft-ceiling-speakers","beamed-kitchen","condo-shades-track-lighting","high-rise-bedroom-tv","edison-chandelier-shades","primary-suite-shades","gallery-lighting","paver-patio","patio-lighting-rendering"], wide=["glass-house-kitchen","patio-lighting-rendering"])}</div>
 </div></section>
+<section class="section alt"><div class="wrap" style="max-width:900px">
+<div class="section-head"><div class="eyebrow">Questions &amp; Answers</div><h2 class="h2">About our work.</h2></div>
+{faq_html(WORK_FAQ)}
+</div></section>
 {cta()}'''
-page("/work/", "Our Work | Renovation, Bathroom & Home Theater Projects | One Build NYC",
-     "Before and after renovation, kitchen, bathroom, home theater and outdoor projects by One Build NYC in New York City, Long Island and Westchester.", work, active="work", og="led-wall-lounge", extra_ld=video_ld(VIDEOS))
+page("/work/", "Renovation Projects: Before & After | One Build NYC",
+     "Before and after renovation, kitchen, bathroom, home theater and outdoor projects by One Build NYC in New York City, Long Island and Westchester.", work, active="work", og="led-wall-lounge", extra_ld=video_ld(VIDEOS) + [faq_ld(WORK_FAQ)])
 
 # ---------------------------------------------------------------- process
 proc = f'''<section class="page-hero"><img src="{img("ceiling-rough-in")}" alt="" fetchpriority="high"><div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / Process</div><div class="eyebrow">Process</div>
 <h1>Built in the right order, the first time.</h1><p>Every trade on the same schedule, so nothing gets ripped back open later.</p></div></section>
 <section class="section"><div class="wrap">{STEPS}</div></section>
+<section class="section"><div class="wrap" style="max-width:900px">
+<div class="section-head"><div class="eyebrow">Stage by stage</div><h2 class="h2">What happens at each step.</h2></div>
+<div class="article">
+<h3>1. Walkthrough</h3><p>We meet you at the space with every trade that will touch the job: construction, plumbing, electrical and low voltage. Bring your designer or architect if you have one. We look at the walls, the panel, the plumbing and, in an apartment, the alteration agreement and the risers, and talk through what you want the finished space to do.</p>
+<h3>2. One proposal</h3><p>You get one written proposal with the scope broken out by trade and a schedule. Finishes and fixtures are picked early, so lead times and costs are known before demolition, and anything left open is listed clearly. In co-ops and condos, this is also when we prepare the board package and certificates of insurance.</p>
+<h3>3. Demo and rough-in</h3><p>After demolition, plumbing, electrical and low-voltage rough-in happen together: supply and drain lines, circuits and the panel, and the wiring for lighting control, shades, audio, network and cameras. If opening the walls turns up old piping, bad wiring or damage, we stop, show you, and price the fix in writing before going on.</p>
+<h3>4. Inspections, close-up and finishes</h3><p>Permits are filed by our licensed plumbers and electricians, and inspections happen with everything visible. Only then do insulation, drywall, tile, millwork, flooring and paint go in. Because rough-in was coordinated, nothing has to be opened back up.</p>
+<h3>5. Commissioning and handoff</h3><p>Fixtures and devices are installed, lighting scenes, shades and audio are programmed and tested, and we walk you through how everything works. In buildings, we handle the final inspections and close-out paperwork the board needs to return your deposit.</p>
+</div></div></section>
 <section class="section alt"><div class="wrap">
 <div class="section-head"><div class="eyebrow">On the Job</div><h2 class="h2">What each stage looks like.</h2></div>
 <div class="gallery">
@@ -760,8 +893,12 @@ proc = f'''<section class="page-hero"><img src="{img("ceiling-rough-in")}" alt="
 </div></div></section>
 <section class="section"><div class="wrap">
 <div class="section-head"><div class="eyebrow">Why One Build</div><h2 class="h2">One contract. One number to call.</h2></div>{WHY}</div></section>
+<section class="section alt"><div class="wrap" style="max-width:900px">
+<div class="section-head"><div class="eyebrow">Questions &amp; Answers</div><h2 class="h2">Process questions.</h2></div>
+{faq_html(PROC_FAQ)}
+</div></section>
 {cta()}'''
-page("/process/", "Our Process | One Build NYC", "How One Build NYC runs a renovation: one walkthrough, one proposal, coordinated rough-in, finishes and commissioning.", proc, active="process", og="ceiling-rough-in")
+page("/process/", "How a Renovation Runs: Our Process | One Build NYC", "How One Build NYC runs a renovation: one walkthrough, one proposal, coordinated rough-in, inspections, finishes and commissioning.", proc, active="process", og="ceiling-rough-in", extra_ld=[faq_ld(PROC_FAQ)])
 
 # ---------------------------------------------------------------- contact
 checks = "".join(f'<label><input type="checkbox" name="services" value="{s["name"]}"> {s["name"]}</label>' for s in SERVICES)
@@ -786,9 +923,26 @@ contact = f'''<section class="page-hero" style="min-height:380px"><img src="{img
 <label class="full">Tell us about the project<textarea name="message"></textarea></label>
 <div class="full"><button class="btn btn-accent" type="submit" style="border:0;cursor:pointer;font-family:inherit">Request a Walkthrough</button></div>
 </form>
+</div></section>
+<section class="section alt"><div class="wrap" style="max-width:900px">
+<div class="section-head"><div class="eyebrow">What happens next</div><h2 class="h2">After you reach out.</h2></div>
+<ol class="steps">
+<li><span class="n">I</span><b>We call you back</b><span>A short call about the space, the building and what you want to build.</span></li>
+<li><span class="n">II</span><b>Walkthrough</b><span>Every trade visits the space with you and your designer.</span></li>
+<li><span class="n">III</span><b>Proposal</b><span>One written scope, schedule and price, broken out by trade.</span></li>
+</ol>
+<div class="article" style="margin-top:36px">
+<h3>Helpful to have ready</h3>
+<ul class="checklist" style="grid-template-columns:1fr;margin:8px 0 22px"><li>Photos of the space and anything you like the look of</li><li>Your building's alteration agreement, if you're in a co-op or condo</li><li>Drawings or a design from your architect or designer, if you have them</li><li>A rough sense of timing, such as a move-in date or a lease deadline</li></ul>
+<p>You don't need a finished design to call. A rough idea of the project is enough to start the conversation.</p>
+<h3>Where we work</h3>
+<p>We take on renovations across Manhattan, Brooklyn, Queens and Staten Island, plus Long Island and Westchester, for apartments, brownstones, houses and commercial spaces. Our renovation crew is based on Staten Island, and walkthroughs are scheduled around your building's access rules and your calendar.</p>
+</div>
+<div class="section-head" style="margin-top:48px"><div class="eyebrow">Questions &amp; Answers</div><h2 class="h2">Before you book.</h2></div>
+{faq_html(CONTACT_FAQ)}
 </div></section>'''
 contact += '''<script>try{var q=new URLSearchParams(location.search).get("src");if(q==="instagram"){var s=document.querySelector('select[name="source"]');if(s)s.value="Instagram";}}catch(e){}</script>'''
-page("/contact/", "Contact | Book a Walkthrough | One Build NYC", "Book a walkthrough with One Build NYC. Call (888) 781-7547 or email info@onebuildnyc.com.", contact, active="contact")
+page("/contact/", "Contact | Book a Walkthrough | One Build NYC", "Book a walkthrough with One Build NYC: every trade at one visit, then one written proposal. Call (888) 781-7547 or email info@onebuildnyc.com.", contact, active="contact", extra_ld=[faq_ld(CONTACT_FAQ)])
 
 
 # ---------------------------------------------------------------- FAQ + areas
@@ -833,6 +987,7 @@ for a in AREAS_LIST:
 {svc_cards([SVC[x] for x in a["services"]])}
 </div></section>
 {area_svc_section(a["slug"])}
+{"" if a["slug"] in BORO_SVC["kitchens"] else f'<section class="section"><div class="wrap"><div class="section-head"><div class="eyebrow">How it runs</div><h2 class="h2">Built in the right order in {esc(a["name"])}.</h2></div>{STEPS}<div style="margin-top:44px">{WHY}</div></div></section>'}
 <section class="section"><div class="wrap">
 <div class="section-head"><div class="eyebrow">Our Work</div><h2 class="h2">Recent projects.</h2></div>
 {gallery(a["gallery"], wide=[a["gallery"][0]])}
@@ -847,10 +1002,19 @@ for a in AREAS_LIST:
 {cta(bg=a["hero"])}"""
     page(f'/areas/{a["slug"]}/', f'{a["title"]} | One Build NYC',
          (a["lead"] + " Call (888) 781-7547.") if len(a["lead"]) < 138 else a["lead"],
-         body, og=a["hero"], extra_ld=[faq_ld(items)])
+         body, og=a["hero"], extra_ld=[faq_ld(items), local_ld(f'/areas/{a["slug"]}/', BORO_FULL[a["slug"]])])
 
 
 # ---------------------------------------------------------------- neighborhoods
+def hood_svc_section(h, bo):
+    b = bo["slug"]
+    if b not in BORO_SVC["kitchens"]: return ""
+    cards = "".join(f'<div class="point"><h3 style="font-size:19px;margin:0">{BORO_SVC_LABEL[k]} in {esc(bo["name"])}</h3><span>{esc(BORO_SVC[k][b])}</span><a href="/services/{k}/" style="color:var(--accent);font-weight:700;font-size:15px">{BORO_SVC_LABEL[k]} →</a></div>' for k in ("kitchens","bathrooms"))
+    return f'''<section class="section"><div class="wrap">
+<div class="section-head"><div class="eyebrow">Kitchens &amp; bathrooms</div><h2 class="h2">Kitchen and bathroom work around {esc(h["name"])}.</h2></div>
+<div class="points" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">{cards}</div>
+{area_landing_links(b)}
+</div></section>'''
 SEG_NAMES.update({x["slug"]: x["name"] for x in AREAS_LIST})
 for h in HOODS:
     bo = next(x for x in AREAS_LIST if x["slug"] == h["borough"])
@@ -872,6 +1036,11 @@ for h in HOODS:
 <div class="section-head"><div class="eyebrow">Services in {esc(h["name"])}</div><h2 class="h2">Four licensed trades, one contract.</h2></div>
 {svc_cards([SVC[x] for x in h["services"]])}
 </div></section>
+{hood_svc_section(h, bo)}
+<section class="section alt"><div class="wrap">
+<div class="section-head"><div class="eyebrow">How it runs</div><h2 class="h2">From walkthrough to handoff in {esc(h["name"])}.</h2></div>
+{STEPS}
+</div></section>
 <section class="section"><div class="wrap">
 <div class="section-head"><div class="eyebrow">Our Work</div><h2 class="h2">Project photos.</h2></div>
 {gallery(HOOD_GALLERY, wide=[HOOD_GALLERY[0]])}
@@ -885,7 +1054,7 @@ for h in HOODS:
 {cta(bg=h["hero"])}"""
     title = f'{h["name"]} Renovation Contractor | One Build NYC'
     desc = h["lead"] if len(h["lead"]) <= 158 else h["lead"][:155].rsplit(" ", 1)[0] + "…"
-    page(f'/areas/{bo["slug"]}/{h["slug"]}/', title, desc, body, og=h["hero"], extra_ld=[faq_ld(h["faq"])])
+    page(f'/areas/{bo["slug"]}/{h["slug"]}/', title, desc, body, og=h["hero"], extra_ld=[faq_ld(h["faq"]), local_ld(f'/areas/{bo["slug"]}/{h["slug"]}/', f'{h["name"]}, {bo["name"]}', "Place", BORO_FULL[bo["slug"]])])
 
 # ---------------------------------------------------------------- co-op / condo page
 coop_body = f"""<section class="page-hero"><img src="{img("beamed-kitchen")}" alt="" fetchpriority="high"><div class="wrap">
@@ -933,6 +1102,61 @@ page("/services/co-op-condo-renovation/", "Co-op & Condo Renovation Contractor N
       "provider":{"@type":"HomeAndConstructionBusiness","name":"One Build NYC","url":DOMAIN,"telephone":"+1-888-781-7547"},
       "areaServed":["Manhattan","Brooklyn","Queens","Staten Island"]}])
 
+# ---------------------------------------------------------------- landing pages (service + borough, specialty)
+SEG_NAMES.update({x["slug"]: x["name"] for x in SERVICES})
+for L in LANDINGS:
+    missing = [n for n in L["gallery"] + [L["hero"]] if n not in ALT]
+    assert not missing, (L["path"], missing)
+    secs = "".join(f'<h2>{esc(h)}</h2>' + "".join(f"<p>{esc(x)}</p>" for x in paras) for h, paras in L["sections"])
+    inc = "".join(f"<li>{esc(x)}</li>" for x in L["includes"])
+    crumbs = '<a href="/">Home</a> / <a href="/services/">Services</a> / '
+    parent = L["path"].strip("/").split("/")
+    if len(parent) == 3:
+        crumbs += f'<a href="/services/{parent[1]}/">{esc(SVC[parent[1]]["name"])}</a> / '
+    crumbs += esc(L["title"])
+    reads = " · ".join(f'<a href="{u}" style="color:var(--accent);font-weight:700">{esc(n)}</a>' for n, u in L["reads"])
+    hoods = "".join(f'<a class="btn btn-line btn-sm" href="{u}">{esc(n)}</a>' for n, u in L["areas"])
+    sibs = "".join(f'<a class="btn btn-line btn-sm" href="{o["path"]}">{esc(o["title"])}</a>' for o in LANDINGS if o["path"] != L["path"])
+    body = f"""<section class="page-hero"><img src="{img(L["hero"])}" alt="" fetchpriority="high"><div class="wrap">
+<div class="crumbs">{crumbs}</div><div class="eyebrow">{esc(L["kicker"])}</div>
+<h1>{esc(L["title"])}</h1><p>{esc(L["lead"])}</p>
+<div class="btn-row" style="margin-top:26px"><a class="btn btn-accent" href="/contact/">Book a Walkthrough</a><a class="btn btn-line" style="color:#fff;border-color:rgba(255,255,255,.6)" href="tel:{PHONE_TEL}">Call {PHONE_DISPLAY}</a></div>
+</div></section>
+<section class="section"><div class="wrap split" style="align-items:flex-start">
+<article class="article" style="flex:1 1 560px">{secs}
+<p>Planning guides: {reads}</p></article>
+<div style="flex:0 1 380px"><h3 style="font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:18px">What's included</h3><ul class="checklist">{inc}</ul></div>
+</div></section>
+<section class="section alt"><div class="wrap">
+<div class="section-head"><div class="eyebrow">Our Work</div><h2 class="h2">Project photos.</h2></div>
+{gallery(L["gallery"], wide=[L["gallery"][0]])}
+<div style="margin-top:28px"><a class="btn btn-line" href="/work/">See all projects</a></div>
+</div></section>
+<section class="section"><div class="wrap">
+<div class="section-head"><div class="eyebrow">How it runs</div><h2 class="h2">Built in the right order, the first time.</h2></div>
+{STEPS}
+</div></section>
+<section class="section alt"><div class="wrap" style="max-width:900px">
+<div class="section-head"><div class="eyebrow">Questions &amp; Answers</div><h2 class="h2">{esc(L["title"])} questions.</h2></div>
+{faq_html(L["faq"])}
+<p style="margin-top:22px"><a href="/faq/" style="color:var(--accent);font-weight:700">See all questions &amp; answers →</a></p>
+</div></section>
+<section class="section"><div class="wrap">
+<div class="section-head"><div class="eyebrow">Related Services</div><h2 class="h2">Usually part of the same project.</h2></div>
+{svc_cards([SVC[x] for x in L["related"]])}
+</div></section>
+<section class="section" style="padding:0 0 56px"><div class="wrap"><div class="eyebrow" style="margin-bottom:16px">Neighborhoods</div><div class="btn-row">{hoods}</div>
+<div class="eyebrow" style="margin:28px 0 16px">More popular projects</div><div class="btn-row">{sibs}</div></div></section>
+{cta(bg=L["hero"])}"""
+    svc_ld = {"@context":"https://schema.org","@type":"Service","name":L["title"],"serviceType":L["kicker"],"description":L["lead"],
+              "url":DOMAIN + L["path"],"provider":{"@type":"HomeAndConstructionBusiness","name":"One Build NYC","url":DOMAIN,"telephone":"+1-888-781-7547"},
+              "areaServed":[{"@type":"AdministrativeArea","name":a} for a in L["area"]]}
+    lds = [svc_ld, faq_ld(L["faq"])]
+    if len(L["area"]) == 1:
+        lds.append(local_ld(L["path"], L["area"][0] + ", New York, NY"))
+    SEO_TITLES[L["path"]] = L["seo_title"]
+    page(L["path"], L["title"] + " | One Build NYC", L["desc"], body, og=L["hero"], extra_ld=lds)
+
 # ---------------------------------------------------------------- instagram link-in-bio
 IG_PHOTOS = ["zellige-bath-freestanding-tub","blue-shaker-kitchen-waterfall-peninsula","bay-window-shades-after","marble-shower","white-shaker-kitchen","panel-rough-in-wood-studs"]
 def _ig_btn(href, label, sub="", main=False):
@@ -966,6 +1190,18 @@ def _blog_partner(pst):
     u, what = PARTNER[hit[0]]
     return f'<p style="margin:28px 0;padding:18px 22px;border-left:4px solid var(--accent);background:rgba(154,88,36,.07)">The {what} side of this is handled by our sister company <a href="{NYCS}{u}" style="color:var(--accent);font-weight:700">NYC Shades &amp; Lights</a>. One Build does the construction, framing and pre-wire around it.</p>'
 
+_FAQ_H2 = re.compile(r"<h2>(FAQ|FAQs|Frequently asked questions|Questions people ask|Common questions)[^<]*</h2>(.*?)(?=<h2>|$)", re.S | re.I)
+def _strip_tags(x): return html.unescape(re.sub(r"<[^>]+>", "", x)).strip()
+def post_faq(body_html):
+    """FAQPage items from the visible FAQ section of a post: each <h3> question and the paragraphs under it."""
+    m = _FAQ_H2.search(body_html or "")
+    if not m: return []
+    items = []
+    for q, a in re.findall(r"<h3>(.*?)</h3>(.*?)(?=<h3>|$)", m.group(2), re.S):
+        q, a = _strip_tags(q), " ".join(_strip_tags(x) for x in re.findall(r"<p>(.*?)</p>", a, re.S))
+        if q.endswith("?") and a: items.append((q, a))
+    return items if len(items) >= 2 else []
+
 import datetime as _dt
 def _fmt(d): return _dt.date.fromisoformat(d).strftime("%B %-d, %Y")
 def _para(x):
@@ -976,6 +1212,11 @@ def post_card(pst):
     return f"""<a class="card" href="/blog/{pst["slug"]}/"><div class="ph"><img src="{img(pst["hero"])}" alt="{esc(ALT[pst["hero"]])}" loading="lazy"></div>
 <div class="body"><span class="kicker">{_fmt(pst["date"])}</span><h3>{esc(pst["title"])}</h3><p>{esc(pst["desc"])}</p><span class="more">Read article →</span></div></a>"""
 
+POST_FAQ_EXTRA = {
+ "nyc-co-op-condo-renovation-alteration-process": [COOP_FAQ[0], COOP_FAQ[2], COOP_FAQ[3], COOP_FAQ[4]],
+ "bathroom-renovation-order-of-trades": [FAQS[5], SVC_FAQS["bathrooms"][1], SVC_FAQS["bathrooms"][2], FAQS[1]],
+ "what-to-prewire-before-drywall": [FAQS[8], SVC_FAQS["smart-home"][1], SVC_FAQS["smart-home"][2], SVC_FAQS["smart-home"][4]],
+}
 for pst in POSTS:
     if pst["hero"] not in ALT: pst["hero"] = "vaulted-scaffolding"
     pst["services"] = [x for x in pst["services"] if x in SVC] or ["renovations"]
@@ -983,6 +1224,8 @@ for pst in POSTS:
         secs = pst["body_html"]
     else:
         secs = "".join(f"<h2>{esc(h)}</h2>" + "".join(_para(x) for x in paras) for h, paras in pst["sections"])
+    xfaq = POST_FAQ_EXTRA.get(pst["slug"], [])
+    if xfaq: secs += "<h2>FAQ</h2>" + "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q, a in xfaq)
     more = [o for o in POSTS if o["slug"] != pst["slug"]][:3]
     lead = f'<p class="lead">{esc(pst["intro"])}</p>' if pst.get("intro") else ""
     body = f"""<section class="page-hero" style="min-height:420px"><img src="{img(pst["hero"])}" alt="" fetchpriority="high"><div class="wrap">
@@ -997,7 +1240,8 @@ for pst in POSTS:
            "datePublished":pst["date"],"dateModified":pst.get("updated", pst["date"]),"image":DOMAIN + img(pst["hero"]),
            "author":{"@type":"Organization","name":"One Build NYC"},"publisher":{"@type":"Organization","name":"One Build NYC"},
            "mainEntityOfPage":f'{DOMAIN}/blog/{pst["slug"]}/'}
-    page(f'/blog/{pst["slug"]}/', pst["title"] if len(pst["title"]) > 48 else f'{pst["title"]} | One Build NYC', pst["desc"], body, active="blog", og=pst["hero"], extra_ld=[art])
+    pfaq = post_faq(pst.get("body_html")) or xfaq
+    page(f'/blog/{pst["slug"]}/', pst["title"] if len(pst["title"]) > 48 else f'{pst["title"]} | One Build NYC', pst["desc"], body, active="blog", og=pst["hero"], extra_ld=[art] + ([faq_ld(pfaq)] if pfaq else []))
 
 blog_idx = f"""<section class="page-hero" style="min-height:380px"><img src="{img("vaulted-scaffolding")}" alt="" fetchpriority="high"><div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / Blog</div><div class="eyebrow">Blog</div>
@@ -1010,12 +1254,12 @@ thanks = f'''<section class="section" style="min-height:60vh;display:flex;align-
 <div class="eyebrow">Thank you</div><h1 class="h2">We got your request.</h1>
 <p class="lead" style="margin:0">We'll call you shortly to schedule the walkthrough. Need us sooner? Call <a href="tel:{PHONE_TEL}" style="color:var(--accent);font-weight:700">{PHONE_DISPLAY}</a>.</p>
 <div><a class="btn btn-line" href="/work/">See our work</a></div></div></section>'''
-page("/thank-you/", "Thank You | One Build NYC", "Thanks for contacting One Build NYC.", thanks)
+page("/thank-you/", "Thank You | One Build NYC", "Thanks for contacting One Build NYC.", thanks, noindex=True)
 
 # ---------------------------------------------------------------- 404, sitemap, robots, favicon
 nf = '''<section class="section" style="min-height:60vh"><div class="wrap" style="display:flex;flex-direction:column;gap:20px">
 <div class="eyebrow">404</div><h1 class="h2">That page isn't here.</h1><div><a class="btn btn-accent" href="/">Go home</a></div></div></section>'''
-page("/404/", "Page not found | One Build NYC", "Page not found.", nf)
+page("/404/", "Page not found | One Build NYC", "Page not found.", nf, noindex=True)
 os.replace(os.path.join(ROOT, "404", "index.html"), os.path.join(ROOT, "404.html")); os.rmdir(os.path.join(ROOT, "404"))
 PAGES.remove("/404/"); PAGES.remove("/thank-you/")
 
