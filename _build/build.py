@@ -589,6 +589,27 @@ HERO_CATS = ["renovations", "kitchens", "bathrooms", "gut-renovations", "electri
 # Newest first. Add each new One Build NYC Short here; tags = service slugs it belongs on.
 YOUTUBE = "https://www.youtube.com/@onebuildnyc"
 VIDEOS = [
+ dict(id="we2Qqm3Y89c", title="Full Gut Renovation Walkthrough | NYC Duplex", date="2026-12-09",
+      desc="A duplex gutted top to bottom: new kitchen, wide-plank floors, a custom stair with new railings, built-in closets and two new bathrooms.",
+      tags=["gut-renovations", "renovations"]),
+ dict(id="UFawSNpcUao", title="Full Apartment Renovation Walkthrough | NYC", date="2026-12-19",
+      desc="A full apartment renovation: tile backsplash, wood cabinets, new appliances and floors, an open living space and a new bathroom.",
+      tags=["renovations", "kitchens"]),
+ dict(id="j_gy5AmOqmQ", title="Bathroom Remodel Mid-Build | Linear Drain + Mosaic Floor", date="2026-12-21",
+      desc="A bathroom mid-build: tile up, linear drain, mosaic shower floor, new tub set and tiled, valves roughed in for trim.",
+      tags=["bathrooms", "plumbing"]),
+ dict(id="kZ4aSAOM2iM", title="Rain Shower Bathroom Remodel | NYC", date="2026-12-13",
+      desc="A finished bathroom with pedestal sink, built-in niche, overhead rain shower and handheld.",
+      tags=["bathrooms", "plumbing"]),
+ dict(id="edbnhFQRNoU", title="Deep Green Kitchen with Island | NYC Kitchen Remodel", date="2026-12-11",
+      desc="Deep green cabinets, pro-style range, stainless fridge, an island facing the windows and a built-in wine fridge, before counters.",
+      tags=["kitchens"]),
+ dict(id="l9-2wb2KV8s", title="Navy Kitchen with LED Toe-Kick Lighting | In Progress", date="2026-12-17",
+      desc="Navy cabinets mid-install with LED toe-kick lighting under every cabinet and stainless appliances in.",
+      tags=["kitchens", "electrical"]),
+ dict(id="oGrP3KMChAw", title="Hardwood Floor Finish Coat | Before the Shine", date="2026-12-23",
+      desc="The finish coat on a hardwood floor: thin, even passes wall to wall, then the shine once it dries.",
+      tags=["renovations"]),
  dict(id="yLn0tQPlm5E", title="Motorized Shades on a Floor-to-Ceiling Glass Facade", date="2026-12-04",
       desc="Motorized shades across a floor-to-ceiling glass facade, every window lowering in sync for privacy on command.",
       tags=["window-treatments", "smart-home"]),
@@ -658,7 +679,7 @@ home = f'''<section class="hero">
 <div style="margin-top:32px"><a class="btn btn-accent" href="/work/">See all projects</a></div>
 </div></section>
 
-{video_section(VIDEOS[:3], heading="Watch the work.", eyebrow="On Video")}
+{video_section(VIDEOS, heading="Watch the work.", eyebrow="On Video")}
 <section class="section"><div class="wrap">
 <div class="section-head"><div class="eyebrow">Process</div><h2 class="h2">Built in the right order, the first time.</h2></div>
 {STEPS}
