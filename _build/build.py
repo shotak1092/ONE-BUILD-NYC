@@ -405,7 +405,10 @@ SEO_TITLES = {
  '/blog/venetian-plaster-nyc/': 'Venetian Plaster in NYC Apartments: Where It Works',
  '/blog/walk-in-shower-remodel-nyc/': 'Walk-In Shower Remodel in NYC: Cost & Building Rules',
  '/blog/washer-dryer-nyc-apartment/': 'Washer & Dryer in an NYC Apartment: Building Rules',
- '/blog/whole-house-renovation-cost-nyc/': 'House Renovation Cost in NYC (2026): Per Sq Ft',
+ '/blog/whole-house-renovation-cost-nyc/': 'Whole House Renovation Cost NYC (2026): Price Per Sq Ft',
+ '/blog/home-office-renovation-cost-nyc/': 'Home Office Renovation Cost (2026): Price by Room Size',
+ '/services/gut-renovations/': 'Gut Renovation NYC: Apartments, Condos & Brownstones',
+ '/services/renovations/': 'Whole House & Home Renovation in NYC | One Build NYC',
 }
 def fit_title(t, path):
     if path in SEO_TITLES: return SEO_TITLES[path]
@@ -792,6 +795,49 @@ SVC_DETAIL = {
   "Because the low-voltage side is in-house, structured cabling, Wi-Fi, conference rooms, background music, digital signage and LED walls are planned with the build-out instead of added by a separate vendor later. Retail stores, offices, restaurants, dispensaries and houses of worship each get one contract, one schedule and one point of contact, with everything handed over documented."]),
 }
 
+LK = 'style="color:var(--accent);font-weight:700"'
+def extra_section(eyebrow, heading, blocks, alt=False):
+    """Long-form copy blocks. Text is trusted HTML (may contain links)."""
+    inner = "".join(f'<div class="point"><h3 style="font-size:19px;margin:0">{h}</h3><span>{t}</span></div>' for h, t in blocks)
+    return f'''<section class="section{" alt" if alt else ""}"><div class="wrap">
+<div class="section-head"><div class="eyebrow">{eyebrow}</div><h2 class="h2">{heading}</h2></div>
+<div class="points" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">{inner}</div>
+</div></section>'''
+
+SVC_EXTRA = {
+ "gut-renovations": ("By building type", "What a gut renovation involves in your kind of home.", [
+  ("Condo gut renovation", f'You own the interior, but the building controls who works there, when, and with what insurance. We prepare the alteration package and certificates, then handle DOB filings, demolition and rough-in. Full details are in our <a href="/blog/condo-gut-renovation-nyc/" {LK}>condo gut renovation guide</a>.'),
+  ("Co-op gut renovation", f'The board reviews the plans before work starts and often restricts moving a kitchen or bathroom over a neighbor\'s living space. We check the alteration agreement and the risers before the layout is drawn. See how the <a href="/blog/nyc-co-op-condo-renovation-alteration-process/" {LK}>alteration process</a> works.'),
+  ("Brownstone and townhouse gut renovation", f'More floors, more mechanical systems, and often structural, roof or facade work. Exterior changes in a historic district go through Landmarks review. Read about <a href="/services/brownstone-renovation/" {LK}>brownstone renovation</a>.'),
+  ("Lofts and houses", f'Open plans and older houses usually need new electrical capacity and new plumbing runs before finishes. For houses and co-ops in Queens, see <a href="/blog/gut-renovation-queens/" {LK}>gut renovation in Queens</a>.'),
+  ("What a gut renovation costs", f'Brick Underground\'s published NYC averages put a gut with mid-range materials at $250 to $300 per square foot, before design, permits and building fees. Our <a href="/blog/cost-of-gut-renovation-nyc/" {LK}>gut renovation cost guide</a> shows how to turn that into a budget. Your own price comes from a walkthrough and a written scope.'),
+  ("How long it takes", 'Brick Underground puts an apartment renovation at 4 to 6 months of construction and about 12 months start to finish, because design, board approval and permits take a large part of the year. Brownstones run longer. You get a written schedule with the proposal.'),
+ ]),
+ "renovations": ("Whole house renovation", "Renovating a whole house or apartment in NYC.", [
+  ("Decide the scope first", 'A cosmetic refresh, a mid-range renovation and a full gut are three different jobs with different permits, schedules and prices. We walk the home, look at the wiring, pipe and panel, and tell you which one you actually need.'),
+  ("One budget for every trade", f'Rooms are only half of a whole-house budget. The other half is the systems behind them. Our <a href="/blog/whole-house-renovation-cost-nyc/" {LK}>whole house renovation cost guide</a> breaks it down by home size, by room and by system.'),
+  ("Living there or moving out", f'Some jobs can be phased floor by floor, others can\'t. Water, kitchen and dust decide it. Read <a href="/blog/living-through-renovation-nyc/" {LK}>living through a renovation</a> before you plan the move.'),
+  ("When it becomes a gut", f'If the wiring, plumbing and walls all need replacing, a full <a href="/services/gut-renovations/" {LK}>gut renovation</a> is often the cleaner route, since every system goes in once, in order, before the walls close.'),
+ ]),
+}
+AREA_EXTRA = {
+ "brooklyn": ("Home renovation in Brooklyn", "How we renovate Brooklyn homes, by type.", [
+  ("Brownstones and townhouses", f'Parlor floors opened up, baths added, plumbing and electrical replaced floor by floor, original trim and mantels protected. In a historic district, exterior changes need Landmarks approval, so that goes on the schedule first. See <a href="/services/brownstone-renovation/" {LK}>brownstone renovation</a>.'),
+  ("Rowhouses and two-family houses", 'Kitchens joined to dining rooms, basements finished, bathrooms rebuilt and old panels replaced. If you live on one floor and rent another, we plan water and power shutdowns around both.'),
+  ("Lofts", 'Exposed brick, high ceilings and long runs. We plan where wiring, ducts and lighting go before anything is framed, so what you like about the loft stays visible.'),
+  ("Co-op and condo apartments", f'The building\'s alteration agreement sets work hours, insurance and what can move. We prepare the package for your managing agent. More on <a href="/services/co-op-condo-renovation/" {LK}>co-op and condo renovation</a>.'),
+  ("Whole house renovation", f'Every room and every system on one contract. Start with our <a href="/blog/whole-house-renovation-cost-nyc/" {LK}>whole house renovation cost guide</a> to see how size and scope move the budget.'),
+  ("Kitchens and bathrooms", f'The two rooms most Brooklyn renovations start with. See <a href="/services/kitchens/brooklyn/" {LK}>kitchen remodeling in Brooklyn</a> and <a href="/services/bathrooms/" {LK}>bathroom remodeling</a>.'),
+ ]),
+}
+AREA_FAQ_EXTRA = {
+ "brooklyn": [
+  ("How much does a home renovation cost in Brooklyn?", "It depends on scope. Brick Underground's published NYC averages run from $100 to $200 per square foot for basic work to $250 to $300 for a gut with mid-range materials, before design, permits and building fees. We price your home after a walkthrough, with the scope broken out by trade."),
+  ("Do I need a permit to renovate a house in Brooklyn?", "Painting, flooring and cabinet swaps usually don't need one. Moving walls, plumbing, gas or electrical usually does. Our licensed plumbers and electricians file their own permits, and we tell you in writing which ones your job needs before you sign."),
+  ("Do you renovate brownstones in Brooklyn historic districts?", "Yes. Interior work follows the usual Department of Buildings process. Exterior changes such as windows, doors, stoops and facades also need Landmarks Preservation Commission approval, so we build that time into the schedule."),
+ ],
+}
+
 # ---------------------------------------------------------------- service pages
 for s in SERVICES:
     others = [o for o in SERVICES if o["slug"] != s["slug"]][:3] if s["slug"] in ("renovations",) else [o for o in SERVICES if o["slug"] != s["slug"]]
@@ -825,6 +871,7 @@ for s in SERVICES:
 </div></section>
 
 {boro_section(s["slug"]) if s["slug"] in BORO_SVC else ""}
+{extra_section(*SVC_EXTRA[s["slug"]]) if s["slug"] in SVC_EXTRA else ""}
 {svc_detail_section(s)}
 <section class="section" style="padding:56px 0"><div class="wrap"><div class="eyebrow" style="margin-bottom:16px">{esc(s["name"])} across New York</div><div class="btn-row">{"".join(f'<a class="btn btn-line btn-sm" href="/areas/{a["slug"]}/">{a["name"]}</a>' for a in AREAS_LIST)}</div></div></section>
 
@@ -1010,7 +1057,7 @@ page("/faq/", "Renovation FAQ: Permits, Timelines & Costs in NYC | One Build NYC
 
 for a in AREAS_LIST:
     pts = "".join(f'<div class="point"><b>{esc(t)}</b><span>{esc(d)}</span></div>' for t, d in a["points"])
-    items = [FAQS[i] for i in a["faq"]]
+    items = AREA_FAQ_EXTRA.get(a["slug"], []) + [FAQS[i] for i in a["faq"]]
     others = "".join(f'<a class="btn btn-line btn-sm" href="/areas/{o["slug"]}/">{o["name"]}</a>' for o in AREAS_LIST if o["slug"] != a["slug"])
     body = f"""<section class="page-hero"><img src="{img(a["hero"])}" alt="" fetchpriority="high"><div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / Areas / {esc(a["name"])}</div><div class="eyebrow">{esc(a["name"])}</div>
@@ -1026,6 +1073,7 @@ for a in AREAS_LIST:
 <div class="section-head"><div class="eyebrow">Services in {esc(a["name"])}</div><h2 class="h2">What we build here.</h2></div>
 {svc_cards([SVC[x] for x in a["services"]])}
 </div></section>
+{extra_section(*AREA_EXTRA[a["slug"]]) if a["slug"] in AREA_EXTRA else ""}
 {area_svc_section(a["slug"])}
 {"" if a["slug"] in BORO_SVC["kitchens"] else f'<section class="section"><div class="wrap"><div class="section-head"><div class="eyebrow">How it runs</div><h2 class="h2">Built in the right order in {esc(a["name"])}.</h2></div>{STEPS}<div style="margin-top:44px">{WHY}</div></div></section>'}
 <section class="section"><div class="wrap">

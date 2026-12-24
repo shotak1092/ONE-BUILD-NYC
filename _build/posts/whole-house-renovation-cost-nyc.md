@@ -1,12 +1,14 @@
 ---
-title: "House Renovation Cost in NYC (2026): Per Sq Ft, Size and Room"
-description: What a whole house renovation costs in NYC per square foot, by home size and room by room, plus timelines, permits, board fees and contingency.
+title: "Whole House Renovation Cost in NYC (2026): Per Sq Ft, Size and Room"
+description: Whole house renovation in NYC averages $100 to $300 per sq ft. See cost by home size and by room, plus timelines, permits and board fees.
 date: 2026-11-17
-updated: 2026-12-17
+updated: 2026-12-23
 hero: brownstone-hallway-rough-in
 services: renovations, gut-renovations, plumbing, electrical, smart-home
 intro: National guides put a whole house renovation at $15 to $150 per square foot. New York City doesn't fit that range. Brick Underground's NYC renovation guide puts basic work at $100 to $200 per square foot and a gut with mid-range materials at $250 to $300, before architect fees, permits and building costs. Those are published averages, not a quote. This guide explains what moves a whole-home budget in the five boroughs, where the money goes, and how to build a number that holds.
 ---
+**Short answer:** published NYC averages run about $100 to $200 per square foot for a basic whole house renovation and $250 to $300 for a gut with mid-range materials. High-end finishes and structural work go above that. For a 1,500 sq ft home, that's roughly $150,000 to $300,000 for basic work, or $375,000 to $450,000 for a gut, before design, permits and building fees.
+
 ## Why national numbers don't carry over
 
 NerdWallet's [2026 guide to renovation costs](https://www.nerdwallet.com/home-ownership/home-improvement/learn/cost-renovate-house) gives a national range of $15 to $150 per square foot, and says gutting a house to the studs and fully remodeling typically costs about $100,000 to $300,000. Those are national figures. They describe a suburban house with a driveway, a dumpster in the yard and a crew that can start at 7 AM and park out front.

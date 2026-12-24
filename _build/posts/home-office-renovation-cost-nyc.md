@@ -1,12 +1,15 @@
 ---
 title: "Home Office Renovation Cost in NYC (2026)"
-description: What a home office renovation costs in 2026, why NYC runs higher than national averages, and what to wire for video calls, network and lighting.
+description: A home office renovation averages $15,000 nationally in 2026, or $5,000 to $20,000 for a 10x10 room. See cost by size and what raises it in NYC.
 date: 2026-12-17
+updated: 2026-12-23
 hero: loft-oak-bookcase-shades
 services: renovations, electrical, smart-home, lighting-control, window-treatments
 intro: A home office can be as simple as new lighting and a desk, or as big as converting a bedroom with built-ins, soundproofing and dedicated circuits. National guides put the average around $15,000. New York apartments usually run higher. This guide covers the published numbers, what changes in NYC, and what to wire so the room actually works for full days of calls.
 ---
-## What a home office renovation costs
+**Short answer:** a home office renovation costs about $15,000 on average nationally in 2026, and $5,000 to $20,000 for a 10 x 10 ft room. A paint-and-lighting refresh sits at the low end. Built-ins, new circuits and soundproofing push it to the top, and New York City usually runs higher.
+
+## What a home office renovation costs by room size
 
 [Angi's 2026 cost guide](https://www.angi.com/articles/home-office-costs.htm) puts the national average cost to build a home office at $15,000. By room size, its 2026 ranges are:
 
