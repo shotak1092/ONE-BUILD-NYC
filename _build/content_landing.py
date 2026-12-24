@@ -25,6 +25,12 @@ LANDINGS = [
    ("Original details are part of the scope.", [
     "Plaster moldings, ceiling medallions, pocket doors, mantels and stair balusters are protected during demolition and worked around wherever we can. When a wall or ceiling has to open for a new pipe or circuit, we plan the route to limit the damage and patch or match the plaster and trim so the repair does not show. Exposed brick stays exposed where it works, and gets cleaned and repointed where it does not.",
    ]),
+   ("Floor by floor.", [
+    "Garden level: often a rental or a family room, and the place where moisture, low ceilings and the main electrical and water service all meet. Parlor floor: the tall rooms, usually where the kitchen moves and where original trim matters most. Upper floors: bedrooms and the added bathrooms, which decide where the new plumbing risers go. We plan all of them on one drawing, even if you're only building one or two floors now, so later phases don't mean opening finished walls.",
+   ]),
+   ("What a brownstone renovation costs.", [
+    "Brick Underground's published NYC example puts a 3,200 square foot brownstone at about $800,000 to $960,000 for mechanicals, kitchens, baths, flooring, roof, windows and facade, and well above that with major structural changes or top finishes. Those are published market figures, not our quote. A partial renovation of one or two floors costs far less. Your number comes from a walkthrough and a written scope, broken out by trade.",
+   ]),
    ("Landmarks, permits and the paperwork.", [
     "Many Brooklyn and Manhattan brownstones sit inside historic districts, where the Landmarks Preservation Commission generally has to approve work that touches the building, and sometimes interior work that needs a Department of Buildings permit. We check your address early, because that approval adds time before work can start. Plumbing and electrical permits are filed by our licensed New York plumbers and electricians under their own licenses, and the construction work is covered under our NYC Home Improvement Contractor license, #621290. Structural changes are filed with stamped drawings from a licensed engineer or architect.",
    ]),
@@ -44,9 +50,9 @@ LANDINGS = [
  ),
  dict(
   path="/services/general-contractor/", svc="renovations",
-  title="Design-Build General Contractor in NYC",
-  seo_title="Design-Build General Contractor in NYC | One Build",
-  desc="A design-build general contractor for NYC homes: construction, licensed plumbing, licensed electrical and low voltage under one contract. NYC HIC #621290.",
+  title="General Contractor in NYC",
+  seo_title="General Contractor NYC | Licensed Design-Build | One Build",
+  desc="General contractor in NYC for homes and apartments: construction, licensed plumbing and electrical under one contract. HIC #621290. (888) 781-7547.",
   kicker="General Contracting", hero="vaulted-framing",
   lead="Construction, licensed plumbing, licensed electrical and low-voltage work under one contract, one schedule and one project lead.",
   area=["Manhattan", "Brooklyn", "Queens", "Staten Island", "Long Island", "Westchester"],
@@ -61,6 +67,13 @@ LANDINGS = [
    ]),
    ("Licensed where the city requires it.", [
     "In New York City, home improvement work needs a Home Improvement Contractor license from the Department of Consumer and Worker Protection; ours is #621290, and One Build NYC is a trade name of ISL Progress Inc. Plumbing and electrical work has to be done by city-licensed plumbers and electricians, who file their own permits with the Department of Buildings. We are fully insured and provide certificates of insurance to building management on request.",
+   ]),
+   ("How to choose a general contractor in NYC.", [
+    "Ask for the Home Improvement Contractor license number and look it up on the city's website. Ask who does the plumbing and electrical, and under whose license the permits get filed. Ask for a certificate of insurance made out to your building, not a photocopy. Then compare proposals line by line: the cheapest one is often missing something you'll pay for later.",
+    "Get the payment schedule in writing, tied to finished stages of work, and ask who runs the job day to day and how you reach that person. A contractor who answers those questions easily is usually easier to work with once the walls are open.",
+   ]),
+   ("General contractor in Brooklyn, Manhattan and beyond.", [
+    "In Brooklyn we work in brownstones, rowhouses, lofts and condos, where the job is usually old structure and old pipe behind good bones. In Manhattan it's mostly co-ops and condos, so the board package, the freight elevator and the work hours shape the schedule. In Queens and Staten Island it's more houses, with basements, additions and decks. We also work on Long Island and in Westchester.",
    ]),
    ("What we take on.", [
     "Single rooms and whole homes: kitchens, bathrooms, full gut renovations, basements, additions, decks and patios, plus commercial interiors and build-outs. Because the low-voltage side is in-house, lighting control, motorized shades, audio, network and home theater wiring are planned with the construction instead of added after. We work alongside your architect or interior designer when you have one, and tell you upfront when a project needs stamped drawings.",
@@ -229,5 +242,44 @@ LANDINGS = [
   related=["bathrooms", "plumbing", "gut-renovations"],
   reads=[("Bathtub to shower conversion", "/blog/bathtub-to-shower-conversion-nyc/"), ("Accessible bathroom renovation", "/blog/accessible-bathroom-renovation-nyc/"), ("Gut renovation in Queens", "/blog/gut-renovation-queens/")],
   areas=[("Astoria", "/areas/queens/astoria/"), ("Long Island City", "/areas/queens/long-island-city/"), ("All of Queens", "/areas/queens/")],
+ ),
+ dict(
+  path="/services/bathrooms/brooklyn/", svc="bathrooms",
+  title="Bathroom Remodeling in Brooklyn",
+  seo_title="Bathroom Remodeling in Brooklyn | One Build NYC",
+  desc="Bathroom remodeling in Brooklyn brownstones, rowhouses, lofts and condos: walk-in showers, tile, new plumbing and licensed trades. (888) 781-7547.",
+  kicker="Bathrooms · Brooklyn", hero="zellige-bath-freestanding-tub",
+  lead="Bathroom renovations for Brooklyn brownstones, rowhouses, lofts and apartments, with licensed plumbing and proper waterproofing.",
+  area=["Brooklyn"],
+  sections=[
+   ("Brooklyn bathrooms are rarely square.", [
+    "In a brownstone or rowhouse, the bathroom was often squeezed in long after the house was built. Floors slope, walls are out of plumb, and the drain runs wherever someone could fit it. Lofts have the opposite problem: plenty of space, but the plumbing is far from where you want the shower. Newer condos are straightforward to build in, but the building has its own rules.",
+    "We start with a walkthrough of the room and the plumbing behind and below it. Then you get one written proposal, broken out by trade, and a schedule.",
+   ]),
+   ("Adding a bathroom to a brownstone or rowhouse.", [
+    "A common job in older houses is adding a bathroom on a floor that never had one. What decides it is the drain: how far the new toilet and shower are from the main stack, how the vent gets to the roof, and whether the joists can take the pipe without being cut too deep. Stacking the new bath above an existing bath or kitchen usually keeps the job simpler and cheaper.",
+    "Our licensed plumbers look at that path before anyone draws the tile. Adding or moving plumbing needs a permit, and they file it under their own license.",
+   ]),
+   ("What we find when the walls open.", [
+    "Galvanized supply lines that choke the water pressure, cast-iron drains near the end of their life, soft subfloor around the toilet, and wiring that was extended instead of replaced. When something turns up, we stop, show you, and price the fix before the work continues. With plumbing, electrical and construction on one contract, you get one answer.",
+    "Floors get leveled before tile. In an old house that step decides whether the shower drains and whether the tile stays flat.",
+   ]),
+   ("Built to stay dry.", [
+    "Every wet area gets a waterproofing membrane over proper backer board, and the shower pan is flood-tested before tile goes on. That matters even more in a house where the room below is your own living room, or your tenant's. Fans are vented outside where the building allows it, and GFCI circuits go in where code requires them.",
+    "Then the finishes: tile, niches, glass, vanities, fixtures and lighting at the mirror. Heated floors, a lit mirror or a smart toilet are wired during rough-in, so nothing gets opened twice.",
+   ]),
+  ],
+  includes=["Full demolition and waterproofing", "Walk-in showers and tub-to-shower conversions", "New bathrooms added to upper or garden floors", "Floor leveling and subfloor repair", "Wall and floor tile, niches and benches", "Licensed plumbing, permitted and inspected", "Replacing old supply and drain lines", "Exhaust fans, GFCI, lighting and heated floors"],
+  faq=[
+   ("How long does a bathroom remodel take in Brooklyn?", "A straightforward full-bathroom gut usually takes a few weeks of on-site work once materials are in hand. Adding a new bathroom, leveling floors or waiting on co-op approval takes longer. You get a written schedule with the proposal."),
+   ("How much does a bathroom remodel cost in Brooklyn?", "On our jobs, a bathroom gut remodel with basic finishes starts at about $15,000 to $25,000. Larger rooms, custom tile, moved plumbing or a new bathroom cost more. Your price comes from a walkthrough and a written scope."),
+   ("Can you add a bathroom to a brownstone?", "Often, yes. It depends on how the drain and vent can reach the existing stack. We check that path at the walkthrough and tell you what's possible before you spend money on a design."),
+   ("Do I need a permit to remodel a bathroom in Brooklyn?", "Usually when plumbing is moved or added or circuits change. Our licensed plumbers and electricians file their own permits. Replacing a fixture in the same place often doesn't need one."),
+   ("Do I need Landmarks approval for a bathroom?", "Interior work in a historic district can still need a Landmarks permit when the job also needs a Department of Buildings permit. We check your address early so the time is in the schedule."),
+  ],
+  gallery=["zellige-bath-freestanding-tub", "zellige-double-vanity", "grid-glass-shower-farmhouse-sink", "green-tile-pebble-shower", "brass-zellige-bathroom", "greek-key-shower", "soaking-tub", "hex-floor-tile"],
+  related=["bathrooms", "plumbing", "gut-renovations"],
+  reads=[("NYC bathroom renovation cost", "/blog/nyc-bathroom-renovation-cost/"), ("Permits for a bathroom remodel", "/blog/permits-for-bathroom-remodel-nyc/"), ("Walk-in shower remodels", "/blog/walk-in-shower-remodel-nyc/")],
+  areas=[("Park Slope", "/areas/brooklyn/park-slope/"), ("Brooklyn Heights", "/areas/brooklyn/brooklyn-heights/"), ("Williamsburg", "/areas/brooklyn/williamsburg/"), ("All of Brooklyn", "/areas/brooklyn/")],
  ),
 ]

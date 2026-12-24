@@ -408,6 +408,8 @@ SEO_TITLES = {
  '/blog/whole-house-renovation-cost-nyc/': 'Whole House Renovation Cost NYC (2026): Price Per Sq Ft',
  '/blog/home-office-renovation-cost-nyc/': 'Home Office Renovation Cost (2026): Price by Room Size',
  '/services/gut-renovations/': 'Gut Renovation NYC: Apartments, Condos & Brownstones',
+ '/services/kitchens/': 'Kitchen Remodel NYC | Kitchen Renovation Contractor',
+ '/services/bathrooms/': 'Bathroom Remodel NYC | Bathroom Renovation Contractor',
  '/services/renovations/': 'Whole House & Home Renovation in NYC | One Build NYC',
 }
 def fit_title(t, path):
@@ -805,6 +807,14 @@ def extra_section(eyebrow, heading, blocks, alt=False):
 </div></section>'''
 
 SVC_EXTRA = {
+ "kitchens": ("Planning a kitchen", "What decides a kitchen renovation in NYC.", [
+  ("Where the sink and range sit", 'Keeping them in place is the biggest saving. Moving them means new drain, water or gas lines, permits and, in a co-op or condo, the board\'s approval of the new layout.'),
+  ("Electrical capacity", f'Induction, a wall oven and a dishwasher each want their own circuit, and many older apartments run short. We check the panel first. See <a href="/blog/electrical-panel-upgrade-nyc/" {LK}>panel upgrades</a>.'),
+  ("Opening the wall", f'Joining the kitchen to the living room is the most asked-for change. Whether the wall can go depends on what\'s in it and what it holds up. Read <a href="/blog/open-concept-kitchen-remodel-nyc/" {LK}>open-concept kitchens</a>.'),
+  ("Cabinet lead times", 'Cabinets and countertops usually set the schedule, not the labor. We order once the layout is approved and start demolition when delivery dates are real, so you aren\'t living without a kitchen while you wait.'),
+  ("What it costs", f'Brick Underground puts a mid-range NYC kitchen at about $25,000 to $40,000, and $90,000 and up for larger kitchens with high-end finishes. Those are published figures, not a quote. See the full <a href="/blog/nyc-kitchen-renovation-cost/" {LK}>NYC kitchen cost guide</a>.'),
+  ("Kitchens by borough", f'Building type changes the job. See kitchens in <a href="/services/kitchens/manhattan/" {LK}>Manhattan</a> and <a href="/services/kitchens/brooklyn/" {LK}>Brooklyn</a>.'),
+ ]),
  "gut-renovations": ("By building type", "What a gut renovation involves in your kind of home.", [
   ("Condo gut renovation", f'You own the interior, but the building controls who works there, when, and with what insurance. We prepare the alteration package and certificates, then handle DOB filings, demolition and rough-in. Full details are in our <a href="/blog/condo-gut-renovation-nyc/" {LK}>condo gut renovation guide</a>.'),
   ("Co-op gut renovation", f'The board reviews the plans before work starts and often restricts moving a kitchen or bathroom over a neighbor\'s living space. We check the alteration agreement and the risers before the layout is drawn. See how the <a href="/blog/nyc-co-op-condo-renovation-alteration-process/" {LK}>alteration process</a> works.'),
@@ -827,7 +837,7 @@ AREA_EXTRA = {
   ("Lofts", 'Exposed brick, high ceilings and long runs. We plan where wiring, ducts and lighting go before anything is framed, so what you like about the loft stays visible.'),
   ("Co-op and condo apartments", f'The building\'s alteration agreement sets work hours, insurance and what can move. We prepare the package for your managing agent. More on <a href="/services/co-op-condo-renovation/" {LK}>co-op and condo renovation</a>.'),
   ("Whole house renovation", f'Every room and every system on one contract. Start with our <a href="/blog/whole-house-renovation-cost-nyc/" {LK}>whole house renovation cost guide</a> to see how size and scope move the budget.'),
-  ("Kitchens and bathrooms", f'The two rooms most Brooklyn renovations start with. See <a href="/services/kitchens/brooklyn/" {LK}>kitchen remodeling in Brooklyn</a> and <a href="/services/bathrooms/" {LK}>bathroom remodeling</a>.'),
+  ("Kitchens and bathrooms", f'The two rooms most Brooklyn renovations start with. See <a href="/services/kitchens/brooklyn/" {LK}>kitchen remodeling in Brooklyn</a> and <a href="/services/bathrooms/brooklyn/" {LK}>bathroom remodeling in Brooklyn</a>.'),
  ]),
 }
 AREA_FAQ_EXTRA = {
