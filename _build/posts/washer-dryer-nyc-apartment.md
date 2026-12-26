@@ -2,10 +2,13 @@
 title: "Washer and Dryer in an NYC Apartment: What Your Building Allows"
 description: Can you put a washer and dryer in an NYC co-op or condo? Board approval, venting vs ventless, water, drain and power, and the cost of skipping permission.
 date: 2026-12-09
+updated: 2026-12-26
 hero: kitchen-laundry-after
 services: plumbing, electrical, renovations
 intro: Whether you can put a washer and dryer in an NYC apartment is decided by your building first and the appliance second. Many co-ops and condos allow in-unit laundry only with board approval, some allow it only in certain apartment lines, and some don't allow it at all. If your building says yes, three things decide which machines work - where the dryer exhausts, where the washer drains, and how much power the apartment can deliver. Here's how each one plays out in a New York building.
 ---
+**Short answer:** yes, you can put a washer and dryer in an NYC apartment if your co-op or condo board allows it and the drains, power and dryer exhaust work. Most apartments can't vent a dryer outdoors, so most installations use a ventless model. Brick Underground's 2026 figure for a stackable pair in a closet with new plumbing and electrical is around $7,000.
+
 ## Start with the building, not the appliance store
 
 Before you measure a closet, get two documents from the managing agent: the alteration agreement and the building's house rules or laundry policy. Brick Underground's [guide to adding a washer/dryer in an NYC co-op or condo](https://www.brickunderground.com/blog/2013/04/how_to_put_a_washer_dryer_in_your_NYC_coop_or_condo) puts it bluntly: many NYC buildings "do not allow in-unit washer/dryers. Period." Others decide case by case, and some have a blanket policy.
@@ -110,6 +113,14 @@ Only if the board allows it. Some co-ops ban in-unit laundry outright, some appr
 ### Does a dryer in an NYC apartment have to be vented outside?
 
 A conventional dryer does. The NYC Mechanical Code requires dryer exhaust to go to the outside of the building through its own duct. Listed and labeled condensing (ductless) electric dryers, including heat-pump dryers, are exempt, which is why most apartment installations use them.
+
+### Can you have a vented dryer in a Manhattan apartment?
+
+Sometimes, but it's uncommon in high-rises. The duct has to reach the outside of the building on its own path, with a default limit of 35 feet and less for every elbow, and the board has to approve the opening in the exterior wall. Townhouses and apartments with a laundry closet on an exterior wall have the best chance.
+
+### Can you add a washer and dryer to a condo?
+
+Often, with approval. Condos have alteration agreements just like co-ops, so get the laundry policy in writing first. Then confirm there's a waste line nearby and room in the panel for the circuit.
 
 ### Do ventless dryers need a drain?
 

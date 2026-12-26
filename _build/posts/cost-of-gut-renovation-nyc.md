@@ -1,11 +1,14 @@
 ---
-title: "Cost of a Gut Renovation in NYC: A Budget Guide"
+title: "Gut Renovation Cost in NYC (2026): Per Square Foot and by Size"
 description: What a gut renovation costs in NYC per square foot, what the estimate leaves out, and how to budget for permits, co-op fees and contingency.
 date: 2026-11-04
+updated: 2026-12-26
 hero: framing-rough-in
 services: gut-renovations, renovations, plumbing, electrical, smart-home
 intro: Brick Underground's NYC renovation guide puts a gut renovation with mid-range materials at $250 to $300 per square foot, and well above that for high-end finishes, structural work or landmarked buildings. For a 1,000 sq ft apartment, that's roughly $250,000 to $300,000 before soft costs. Those are published market averages, not a quote. This guide shows how to turn the per-foot number into a real budget for your apartment or house, what the price includes, what sits outside it, and what pushes it up.
 ---
+**Short answer:** a gut renovation in NYC averages about $250 to $300 per square foot with mid-range materials, according to Brick Underground. That's roughly $187,500 to $225,000 for a 750 sq ft one-bedroom, or $275,000 to $330,000 for an 1,100 sq ft two-bedroom, before design, permits, building fees and contingency.
+
 ## What a gut renovation means
 
 A gut renovation strips a space to the studs and subfloor and rebuilds it. Walls, floors, ceilings, the kitchen, the bathrooms and, in most cases, the plumbing and electrical systems are replaced or rerouted. A cosmetic update touches finishes and fixtures. A gut touches everything behind them.
@@ -29,14 +32,17 @@ When you compare quotes, confirm the number is for a full gut with new plumbing 
 
 Treat any published range as a starting point. The guide is undated, and a contractor can only price your project after a walkthrough, because the building, the floor, the access and the existing conditions are all part of the price.
 
-## What 1,000, 1,500 and 2,000 sq ft can cost
+## Gut renovation cost by apartment and house size
 
 This table is simple arithmetic on the mid-range average. It shows scale. It isn't a quote.
 
-| Size | At $250 per sq ft | At $300 per sq ft |
+| Home | At $250 per sq ft | At $300 per sq ft |
 | --- | --- | --- |
+| Studio, 500 sq ft | $125,000 | $150,000 |
+| One-bedroom, 750 sq ft | $187,500 | $225,000 |
 | 1,000 sq ft | $250,000 | $300,000 |
-| 1,500 sq ft | $375,000 | $450,000 |
+| Two-bedroom, 1,100 sq ft | $275,000 | $330,000 |
+| Three-bedroom, 1,500 sq ft | $375,000 | $450,000 |
 | 2,000 sq ft | $500,000 | $600,000 |
 
 Brick Underground's larger examples show how fast scope moves the total:
@@ -163,6 +169,10 @@ If you're planning a gut in [Manhattan](/areas/manhattan/), [Brooklyn](/areas/br
 For condo-specific approvals, fees and timelines, see our [condo gut renovation guide](/blog/condo-gut-renovation-nyc/). For attached houses, co-ops and condos in Queens, see [gut renovation in Queens](/blog/gut-renovation-queens/).
 
 ## FAQ
+
+### How much does a gut renovation cost per square foot in NYC?
+
+Brick Underground's published average is $250 to $300 per square foot for a gut with mid-range materials. Higher-end renovations run $200 to $400, and extreme cases reach $800. Architect fees, permits, building fees and contingency are extra.
 
 ### How much does it cost to gut a 2,000 sq ft house in NYC?
 

@@ -2,11 +2,13 @@
 title: "Office Renovation Cost in NYC (2026): Per Square Foot Guide"
 description: What an office renovation costs in NYC in 2026, what the published benchmarks include and leave out, what drives the price, and how to set a contingency.
 date: 2026-11-26
-updated: 2026-12-17
+updated: 2026-12-26
 hero: conference-projection
 services: commercial, renovations, electrical, plumbing, lighting-control
 intro: Office renovation budgets in New York usually go wrong in the gap between the construction number and the real total. Design fees, filings, cabling, A/V, furniture and the move all sit outside a construction price, and in Manhattan or Brooklyn office buildings, work-hour limits and landlord requirements add their own cost. This guide covers what the published 2026 benchmarks say, what they leave out, what moves the price and how to hold a realistic contingency.
 ---
+**Short answer:** Cushman & Wakefield's 2026 guide puts New York City office fit-out construction at $212.59 per square foot, before cabling, A/V, furniture and design fees. This guide is for commercial space. Working on a room at home? See [home office renovation cost](/blog/home-office-renovation-cost-nyc/).
+
 ## What the 2026 benchmarks say
 
 There's no single price for an office renovation, but two large commercial real estate firms publish annual fit-out benchmarks that are useful for sanity-checking a budget. Read them carefully, because they measure different things.

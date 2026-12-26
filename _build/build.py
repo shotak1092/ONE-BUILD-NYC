@@ -405,6 +405,7 @@ SEO_TITLES = {
  '/blog/venetian-plaster-nyc/': 'Venetian Plaster in NYC Apartments: Where It Works',
  '/blog/walk-in-shower-remodel-nyc/': 'Walk-In Shower Remodel in NYC: Cost & Building Rules',
  '/blog/washer-dryer-nyc-apartment/': 'Washer & Dryer in an NYC Apartment: Building Rules',
+ '/blog/cost-of-gut-renovation-nyc/': 'Gut Renovation Cost NYC (2026): Per Sq Ft & by Size',
  '/blog/whole-house-renovation-cost-nyc/': 'Whole House Renovation Cost NYC (2026): Price Per Sq Ft',
  '/blog/home-office-renovation-cost-nyc/': 'Home Office Renovation Cost (2026): Price by Room Size',
  '/services/gut-renovations/': 'Gut Renovation NYC: Apartments, Condos & Brownstones',

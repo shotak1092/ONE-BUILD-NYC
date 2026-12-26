@@ -2,6 +2,7 @@
 title: "Accessible Bathroom Renovation: A Practical NYC Guide"
 description: How to plan an accessible bathroom renovation in NYC: layout, curbless showers, grab bars, DOB permits, co-op rules and who may help pay.
 date: 2026-11-02
+updated: 2026-12-26
 hero: walk-in-glass-shower
 services: bathrooms, plumbing, electrical, lighting-control, smart-home
 intro: An accessible bathroom is built around the person who uses it. That usually means a curbless shower, grab bars with solid backing, room to turn, a toilet and sink at the right heights, and good lighting. In New York City it also means plumbing permits, a Licensed Master Plumber and, in a co-op or condo, board approval before demolition. Here's what matters, how the NYC process works and what funding exists.
@@ -78,7 +79,7 @@ This is where New York differs from guides written for suburban houses.
 
 **One-, two- and three-family homes.** Plumbing permits still apply to pipe changes in a Queens or Staten Island house. Structural work, such as opening a doorway in a bearing wall, may need an architect or engineer and a separate filing.
 
-The exact filings depend on your scope and building. Ask any contractor who will pull each permit, in writing. Our [bathroom remodeling in New York guide](/blog/bathroom-remodeling-new-york/) covers timelines and permits in more depth.
+For the full list of what needs a filing, see [permits for a bathroom remodel in NYC](/blog/permits-for-bathroom-remodel-nyc/). The exact filings depend on your scope and building. Ask any contractor who will pull each permit, in writing. Our [bathroom remodeling in New York guide](/blog/bathroom-remodeling-new-york/) covers timelines and permits in more depth.
 
 ## The order of work matters more here
 

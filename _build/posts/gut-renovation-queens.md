@@ -2,10 +2,13 @@
 title: "Gut Renovation in Queens: Costs, Permits and What to Expect"
 description: What a full gut renovation costs in Queens, how attached houses, co-ops and condos differ, which permits apply, and how long the work usually takes.
 date: 2026-12-17
+updated: 2026-12-26
 hero: framing-rough-in
 services: gut-renovations, renovations, plumbing, electrical, smart-home
 intro: Queens has a little of everything, from attached and detached houses to prewar co-ops and new condo towers in Long Island City. A full gut renovation looks different in each one. This guide covers what a gut costs in Queens, what changes between a house and an apartment, the permits involved, and how long it takes.
 ---
+**Short answer:** plan on about $250 to $300 per square foot for a gut with mid-range materials in Queens, using published NYC averages. That's $275,000 to $330,000 for an 1,100 sq ft co-op or condo and $400,000 to $480,000 for a 1,600 sq ft attached house, before design, permits and contingency. For citywide numbers, see our [gut renovation cost guide for NYC](/blog/cost-of-gut-renovation-nyc/).
+
 ## What a full gut renovation includes
 
 A full gut takes the interior back to the studs or structure. Walls, ceilings and usually floors come out, then everything goes back new: plumbing supply and drains, wiring, often the electrical panel, insulation, kitchens, bathrooms, flooring and finishes. It's also the one time it's cheap to run networking, lighting control, motorized shades and audio, because the walls are open.

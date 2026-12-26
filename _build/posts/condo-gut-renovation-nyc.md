@@ -2,10 +2,13 @@
 title: "Condo Gut Renovation in NYC: Cost, Approvals and Timeline"
 description: What a condo gut renovation costs in NYC, what the board and DOB need before demo, how long it takes, and how to keep the budget from drifting.
 date: 2026-12-17
+updated: 2026-12-26
 hero: steel-stud-rough-in
 services: gut-renovations, co-op-condo-renovation, plumbing, electrical, smart-home
 intro: A condo gut renovation takes an apartment back to the studs and rebuilds the kitchen, bathrooms, wiring, plumbing and finishes. In New York it also means a board package, a DOB filing, building insurance requirements and limited work hours. This guide covers what it costs, what has to happen before demolition, and how long the whole thing usually takes.
 ---
+**Short answer:** a condo gut renovation in NYC averages about $250 to $300 per square foot with mid-range materials and takes about 12 months start to finish, with 4 to 6 of those in construction. You need board approval and a DOB filing before demolition. For houses and other apartments, start with our [gut renovation cost guide for NYC](/blog/cost-of-gut-renovation-nyc/), or see how we run [gut renovations](/services/gut-renovations/).
+
 ## What counts as a condo gut renovation
 
 A gut renovation removes interior walls, ceilings and usually floors down to the structure, then rebuilds. New plumbing and wiring go in while the walls are open, along with a new electrical panel if the apartment needs more capacity, and low-voltage for networking, lighting control, shades and audio.

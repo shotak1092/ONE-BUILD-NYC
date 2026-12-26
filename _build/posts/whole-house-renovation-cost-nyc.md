@@ -2,12 +2,12 @@
 title: "Whole House Renovation Cost in NYC (2026): Per Sq Ft, Size and Room"
 description: Whole house renovation in NYC averages $100 to $300 per sq ft. See cost by home size and by room, plus timelines, permits and board fees.
 date: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-26
 hero: brownstone-hallway-rough-in
 services: renovations, gut-renovations, plumbing, electrical, smart-home
 intro: National guides put a whole house renovation at $15 to $150 per square foot. New York City doesn't fit that range. Brick Underground's NYC renovation guide puts basic work at $100 to $200 per square foot and a gut with mid-range materials at $250 to $300, before architect fees, permits and building costs. Those are published averages, not a quote. This guide explains what moves a whole-home budget in the five boroughs, where the money goes, and how to build a number that holds.
 ---
-**Short answer:** published NYC averages run about $100 to $200 per square foot for a basic whole house renovation and $250 to $300 for a gut with mid-range materials. High-end finishes and structural work go above that. For a 1,500 sq ft home, that's roughly $150,000 to $300,000 for basic work, or $375,000 to $450,000 for a gut, before design, permits and building fees.
+**Short answer:** published NYC averages run about $100 to $200 per square foot for a basic whole house renovation and $250 to $300 for a gut with mid-range materials. High-end finishes and structural work go above that. For a 1,500 sq ft home, that's roughly $150,000 to $300,000 for basic work, or $375,000 to $450,000 for a gut, before design, permits and building fees. If you already know you're taking it down to the studs, go to our [gut renovation cost guide for NYC](/blog/cost-of-gut-renovation-nyc/).
 
 ## Why national numbers don't carry over
 
@@ -63,7 +63,7 @@ What's behind the walls often decides for you. Galvanized or failing pipe, knob-
 
 A whole-house budget is the sum of its rooms and its systems.
 
-**Kitchens and bathrooms.** These cost more per foot than any other room because they carry plumbing, electrical, ventilation, tile and cabinetry in a small space. On our own jobs, a bathroom gut remodel with basic finishes runs at least $15,000 to $25,000, and luxury bathrooms have no real ceiling. Kitchens vary even more with cabinetry, stone and appliances. Our guides to [custom kitchen remodels](/blog/custom-kitchen-remodel-nyc/) and [bathroom gut renovations](/blog/bathroom-gut-renovation-nyc/) go room by room.
+**Kitchens and bathrooms.** These cost more per foot than any other room because they carry plumbing, electrical, ventilation, tile and cabinetry in a small space. On our own jobs, a bathroom gut remodel with basic finishes runs at least $15,000 to $25,000, and luxury bathrooms have no real ceiling. Kitchens vary even more with cabinetry, stone and appliances. See [what a bathroom renovation costs in NYC](/blog/nyc-bathroom-renovation-cost/) for the full breakdown. Our guides to [custom kitchen remodels](/blog/custom-kitchen-remodel-nyc/) and [bathroom gut renovations](/blog/bathroom-gut-renovation-nyc/) go room by room.
 
 **Electrical.** Many older NYC homes need more capacity before anything else can happen. A standard electrical panel replacement runs $1,500 to $3,000 on our jobs, and a 100 to 200 amp upgrade runs $3,000 to $5,000. In an apartment building, available service from the building's riser can limit what's possible, so check that early. See our [electrical panel upgrade guide](/blog/electrical-panel-upgrade-nyc/).
 

@@ -2,10 +2,13 @@
 title: Home Renovation Inspections in NYC: What to Check and When
 description: The three inspections around an NYC renovation: a pre-construction look at the systems, DOB rough and final inspections, and a closeout walkthrough.
 date: 2026-11-09
+updated: 2026-12-26
 hero: brownstone-rough-in
 services: renovations, gut-renovations, plumbing, electrical, bathrooms, kitchens
 intro: A renovation inspection can mean three different things. There's a look at the house before you design and price the job, the Department of Buildings inspections while the walls are open, and a walkthrough when the work is done. Most real renovations in New York City need all three. Here's what each one covers, when it happens, and how DOB permits and co-op and condo rules fit in.
 ---
+**Short answer:** a home renovation in NYC usually involves three inspections: a look at the plumbing, wiring and structure before you price the job, Department of Buildings inspections while the walls are open, and a closeout walkthrough at the end. Permitted plumbing and other work that will be concealed has to pass before it's covered.
+
 ## The three inspections around a renovation
 
 | Stage | Who does it | What it answers | When |
@@ -54,6 +57,8 @@ In NYC, the rule of thumb is simple: permitted work gets inspected before it's c
 **Plumbing.** The DOB says the Licensed Master Plumber [must obtain permits and arrange for tests and inspections of completed work by a DOB inspector](https://www.nyc.gov/site/buildings/property-or-business-owner/plumbing-permits.page). The [plumbing inspection requirements](https://www.nyc.gov/site/buildings/industry/project-requirements-registrant-plumbing-n-insp.page) call for inspections at several stages, including roughing piping in floors, ceilings and walls, and a final sign-off. For a bathroom, the tub or shower body and pressure-balancing valve piping have to be in place for the rough inspection.
 
 **Electrical.** Electrical work needs a permit and a Licensed Master Electrician. The DOB says electricians [cannot self-certify the completion of electrical work](https://www.nyc.gov/site/buildings/industry/project-requirements-skilled-trades-electrical-n-insp.page), so a DOB final inspection, scheduled in DOB NOW, is required. See our [electrical panel upgrade guide](/blog/electrical-panel-upgrade-nyc/) for how that plays out on a service upgrade.
+
+**Who books it.** You don't schedule these yourself. The licensed plumber arranges the plumbing inspections, and the licensed electrician requests the electrical final in DOB NOW. Ask for the inspection dates and results in writing, so you know what passed before the drywall goes up.
 
 **Construction.** For general construction alterations, the [DOB NOW: Build FAQ](https://www.nyc.gov/site/buildings/industry/dob-now-build-faqs.page) says the final inspection may be done by the DOB or by a registered design professional, chosen on the filing. Structural, foundation and mechanical work types are finished by a registered design professional. Your architect or contractor should tell you which applies before the job starts.
 
