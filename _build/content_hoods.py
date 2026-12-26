@@ -58,7 +58,7 @@ HOODS = [
   intro=["Chelsea mixes prewar co-ops, rowhouse blocks inside the Chelsea Historic District, and newer condo buildings near the High Line. Each building type has its own approvals: board alteration agreements for co-ops and condos, LPC permits for designated buildings.",
          "In newer condos, the main constraints are the building's rules and what's behind finished walls. In older buildings, it's the plumbing and wiring. We open up, assess and file with licensed trades before committing to a layout."],
   points=[("Every building type","Co-ops, condos and rowhouses."),
-          ("Licensed trades in-house","Plumbing and electrical filed under licensed professionals."),
+          ("Licensed trades, one contract","Plumbing and electrical filed under licensed professionals."),
           ("Smart home","Lighting control, shades, audio and network planned with the build.")],
   faq=[("Do new condo buildings require an alteration agreement?",
         "Yes, most do. Condo boards usually want plans, contractor licenses and insurance certificates naming the building and managing agent before work starts."),

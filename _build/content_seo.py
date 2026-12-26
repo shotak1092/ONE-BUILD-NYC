@@ -144,9 +144,9 @@ SVC_FAQS = {
   ("Is a smart home worth it, and is it easy to use?", "It's worth it when it is planned around how you live: lighting scenes, shades, climate and audio from a keypad or one app, not a dozen gadgets. A well-programmed system should be simpler than the switches it replaces. Installing it during a renovation keeps wiring hidden and costs less than retrofitting later."),
   ("Hardwired or wireless?", "Both have a place. For a renovation with open walls, we hardwire what matters most, like network, speakers, shade power and lighting control, because wired connections are more reliable and easier to service. Wireless devices work well for retrofits and rooms where opening walls isn't practical."),
   ("Does the equipment need its own space?", "Usually, yes. Network gear, audio amplifiers and control processors are grouped in a rack or structured media enclosure that needs power, ventilation and service access. We plan where it goes during design so it doesn't end up in a hot closet."),
-  ("What brands do you work with?", "We design around the right system for the home, including Lutron lighting and shades, Sonos and whole-home audio, URC and Crestron control, and enterprise-grade networking and cameras."),
+  ("What brands do you work with?", "Our sister company, NYC Shades & Lights, designs around the right system for the home, including Lutron lighting and shades, Sonos and whole-home audio, URC and Crestron control, and enterprise-grade networking and cameras."),
   ("Can you add a smart home to a house that's already finished?", "Yes. Wireless lighting control, shades, audio and mesh Wi-Fi can be added without opening walls. A renovation is still the best time, because everything can be hardwired and hidden."),
-  ("Will I need a different app for everything?", "No. We set up one app, a few keypads and one remote, so lights, shades, music, TV and cameras work together."),
+  ("Will I need a different app for everything?", "No. NYC Shades & Lights sets up one app, a few keypads and one remote, so lights, shades, music, TV and cameras work together."),
  ],
  "window-treatments": [
   ("Do motorized shades need wiring?", "Hardwired shades need power or low-voltage at the top of each window, which is easiest during construction. Battery-powered shades are available for finished spaces."),
@@ -156,12 +156,12 @@ SVC_FAQS = {
  "lighting-control": [
   ("What is lighting control?", "Lighting control replaces rows of switches with keypads and scenes. One button can set every light in a room, or the whole house, to the right level for cooking, dinner, a movie or leaving."),
   ("Can lighting control work with my existing fixtures?", "In most cases, yes, as long as the fixtures are dimmable and compatible with the dimmers. We check fixture and driver compatibility before installation."),
-  ("Do you design the lighting layout too?", "Yes. We lay out recessed, track, cove, accent and landscape lighting with the room, then wire, install and program it."),
+  ("Do you design the lighting layout too?", "Yes. We lay out recessed, track, cove, accent and landscape lighting with the room and wire it. NYC Shades & Lights installs and programs the controls."),
  ],
  "home-theater": [
   ("Projector or large TV for a theater?", "It depends on room size, light control and how the room is used. Dedicated dark rooms favor projection; multi-use media rooms often work better with a large display or an LED wall. We'll recommend at the walkthrough."),
-  ("Do you build the room or just install the equipment?", "Both. We frame for the screen and speakers, run dedicated circuits, add acoustic treatment and lighting, then install and calibrate the system."),
-  ("Can the theater be controlled with one remote?", "Yes. Every theater we finish is programmed for one-remote or one-app control, including lights and shades."),
+  ("Do you build the room or just install the equipment?", "One Build builds the room: framing for the screen and speakers, dedicated circuits, acoustic treatment and lighting. Our sister company, NYC Shades & Lights, installs and calibrates the system on the same schedule."),
+  ("Can the theater be controlled with one remote?", "Yes. NYC Shades & Lights programs each theater for one-remote or one-app control, including lights and shades."),
  ],
  "led-walls": [
   ("What pixel pitch do I need?", "It depends mainly on how close people will sit or stand. Closer viewing needs a finer pitch. We size the pitch to the room and viewing distance so the wall looks seamless without overspending."),

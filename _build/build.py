@@ -67,35 +67,35 @@ SERVICES = [
   title="Smart Home Pre-Wire During Renovation in NYC",
   hero="walnut-media-wall",
   short="Lighting, shades, audio, video, network and cameras, on one control system.",
-  intro="We design and install the systems that make a home run itself: whole-home Wi-Fi and network, multi-room audio, video distribution, cameras, lighting and shades, all on one app and a few clean keypads. Wiring goes in during rough-in, so nothing is surface-mounted later.",
+  intro="One Build runs the wiring, power and rack space while the walls are open: whole-home Wi-Fi and network, multi-room audio, video, cameras, lighting and shades. Our sister company, NYC Shades & Lights, then installs and programs the system, so everything works from one app and a few clean keypads.",
   includes=["Whole-home Wi-Fi and network","Equipment racks and structured wiring","Multi-room audio and video","Lighting and shade integration","Security cameras","Keypads, remotes and app control","Pre-wire during construction","Programming and owner training"],
   gallery=["game-room-tv-soundbar","drop-down-projection-screen-living-room","lutron-keypads-four-gang","luxul-structured-media-enclosure","structured-media-panel-basement","ceiling-tv-lift-install","window-niche-sonos-arc","lutron-scene-keypad","video-intercom-door","living-room-tv-cellular-shades","projector-ceiling-speakers","greek-key-tile-thermostat","slat-wall-fireplace-speakers","lighting-keypad-gang","loft-shades-three-windows","waterfront-bedroom-blackout","terrace-slider-shade","fireplace-tv-vaulted","drop-screen-river-view","savant-remote","high-rise-bedroom-tv","loft-ceiling-speakers","condo-shades-track-lighting","walnut-media-wall","dual-equipment-racks","equipment-rack","cable-headend-rack","corner-cameras-conduit","fireplace-tv-after","media-wall-before","primary-suite-shades","shade-power-panels","dining-room"]),
  dict(slug="window-treatments", name="Window Treatments", kicker="Motorized Shades",
   title="Shade Pockets & Shade Wiring During Renovation in NYC",
   hero="primary-suite-shades",
   short="Motorized roller, Roman and blackout shades, recessed and wired during construction.",
-  intro="The cleanest shades are planned before the ceiling closes: recessed pockets, power where it belongs, and fabrics chosen in the room. We handle selections, measuring, wiring, installation and programming.",
+  intro="The cleanest shades are planned before the ceiling closes: recessed pockets, power where it belongs, and fabrics chosen in the room. One Build frames the pockets and runs the wiring. Our sister company, NYC Shades & Lights, handles selections, measuring, installation and programming.",
   includes=["Motorized roller and Roman shades","Blackout and solar fabrics","Drapery and track systems","Recessed shade pockets","Shade power panels and wiring","Keypad, app and schedule control","Fabric selection on site","Programming and scenes"],
   gallery=["terrace-solar-shades-manhattan","brooklyn-bedroom-shades-raised","terrace-door-shade-living-room","ceiling-shade-pocket-solar","brooklyn-bedroom-blackout-shades","living-room-shades-lowered-evening","loft-shades-built-ins-wide","waterfront-bedroom-view","loft-shades-wide-floor","shade-sill-light-line","penthouse-river-view-shades","dining-room-shades-track-lighting","shade-pocket-ceiling-open","shade-pocket-motor-lead","living-room-tv-cellular-shades","loft-oak-bookcase-shades","loft-shades-three-windows","gable-window-shades-drapery","waterfront-bedroom-blackout","loft-recessed-shade-pocket","loft-shade-side-channel","shade-hembar-brush-seal","loft-sheer-arched-windows","waterfront-bedroom-shades-half","terrace-slider-shade","loft-blackout-evening","bay-window-shades-after","condo-shades-track-lighting","shade-install-high-rise","edison-chandelier-shades","primary-suite-shades","bay-window-shades-before","shade-selections","addition-interior","shade-power-panels"]),
  dict(slug="lighting-control", name="Lighting Control", kicker="Lighting & Control",
   title="Lighting Rough-In & Control Wiring for NYC Renovations",
   hero="gallery-lighting",
   short="Dimming, scenes and keypads, with track, cove and landscape lighting.",
-  intro="Good lighting is designed with the room, not added after. We lay out fixtures, run the circuits, install the dimming panels and program scenes, so one button sets the whole space.",
+  intro="Good lighting is designed with the room, not added after. One Build lays out the fixtures and runs the circuits. Our sister company, NYC Shades & Lights, installs the Lutron controls and programs the scenes, so one button sets the whole space.",
   includes=["Lighting layout and fixture selection","Recessed, track and cove lighting","Dimming panels and keypads","Scenes, schedules and app control","Landscape and step lighting","Art and gallery lighting","Integration with shades and AV","Programming and fine-tuning"],
   gallery=["lutron-keypads-four-gang","homeworks-qs-processor-panel","lutron-dimming-panels-closet","stair-step-lights-finished","monorail-track-kitchen","lutron-scene-keypad-closeup","lutron-scene-keypad","lighting-keypad-gang","platform-room-pendants","walk-in-closet-led","gallery-lighting","brick-stair-step-lights","lit-oak-shelving","cabinet-led-install","condo-shades-track-lighting","edison-chandelier-shades","led-accent-theater","dimming-panel","electrical-panel-drivers","led-wall-lounge","patio-lighting-rendering","beamed-kitchen"]),
  dict(slug="home-theater", name="Home Theater", kicker="Home Theater & Media Rooms",
   title="Home Theater Room Construction in NYC",
   hero="private-theater",
   short="Dedicated theaters, media walls, LED walls and lounges, built around the system.",
-  intro="We build the room and the system together: framing for the screen and speakers, dedicated circuits, acoustic treatment, lighting scenes, then calibrated audio and video. From a clean media wall to a full LED-wall lounge.",
+  intro="One Build builds the room: framing for the screen and speakers, dedicated circuits, acoustic treatment and lighting. Our sister company, NYC Shades & Lights, installs and calibrates the audio and video. From a clean media wall to a full LED-wall lounge.",
   includes=["Dedicated theaters and media rooms","Projection screens and large-format displays","LED video walls","In-wall and in-ceiling surround audio","Acoustic treatment and seating layout","Lighting scenes and blackout shades","Concealed wiring and equipment racks","Calibration and one-remote control"],
   gallery=["mirror-tv-linear-fireplace","tv-niche-soundbar-flush","ceiling-tv-lift-install","projector-ceiling-speakers","basement-theater-framing","tv-niche-drywall-prewire","homeworks-qs-processor-panel","luxul-structured-media-enclosure","lutron-dimming-panels-closet","slat-wall-fireplace-speakers","private-theater","drop-screen-river-view","led-accent-theater","projector-media-room","fireplace-tv-sunlight","theater-seats-screen","theater-riser-seating","audio-listening-room","projector-install","theater-speaker-backboxes","theater-wall-prep","speaker-backbox-framing","led-wall-lounge","led-theater-lounge","walnut-media-wall","fireplace-tv-after","media-wall-after","lounge-bar"]),
  dict(slug="led-walls", name="LED Walls", kicker="LED Video Walls", extra=True,
   title="LED Wall Framing, Power & Build-Out in NYC",
   hero="led-wall-lounge",
   short="Fine-pitch LED walls for theaters, lounges, retail and event spaces, framed, powered and processed properly.",
-  intro="An LED wall is a structure, a power load and a video system at the same time. We build the support and framing, run dedicated circuits, mount and align the cabinets seam-free, then configure the processor, scaling and color so the image holds up from the front row and the back of the room.",
+  intro="An LED wall is a structure, a power load and a video system at the same time. One Build builds the support and framing and runs the dedicated circuits. Our sister company, NYC Shades & Lights, mounts and aligns the cabinets, then sets up the processor, scaling and color so the image holds up from the front row and the back of the room.",
   includes=["Pixel pitch and viewing-distance planning","Structural framing, mounts and bezel trim","Dedicated circuits and power distribution","Seam alignment and cabinet calibration","Video processor setup and mapping","Multi-wall sync and content playback","Lighting and audio integrated with the wall","Serviceable access and spare modules"],
   gallery=["led-wall-cabinets-back","led-wall-lounge","led-theater-lounge","lounge-bar","glass-cantilever-stair","private-theater","equipment-rack","electrical-panel-drivers"]),
  dict(slug="commercial", name="Commercial", kicker="Commercial Build-Outs & AV", extra=True,
@@ -584,7 +584,7 @@ def partner_block(slug):
     u, what = PARTNER[slug]
     return f'''<section class="section" style="padding:48px 0;background:#15120f;color:#f2efea"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
 <div style="max-width:720px"><div class="eyebrow" style="color:#d9a56b">Systems partner</div><h2 class="h2" style="color:#fff;margin:10px 0">One Build builds the room. NYC Shades &amp; Lights installs the system.</h2>
-<p style="margin:0;opacity:.85">We handle the construction side: framing, blocking, pockets, circuits and pre-wire. The {what} themselves are designed, installed and programmed by our sister company, NYC Shades &amp; Lights, a Lutron dealer with 19 years in New York.</p></div>
+<p style="margin:0;opacity:.85">We handle the construction side: framing, blocking, pockets, circuits and pre-wire. Our sister company, NYC Shades &amp; Lights, designs, installs and programs the {what}. They're a Lutron dealer with 19 years in New York.</p></div>
 <a class="btn btn-accent" href="{NYCS}{u}" rel="noopener">See {what} at NYC Shades &amp; Lights →</a></div></section>'''
 
 LUTRON = '<div class="lutron-badge"><img src="/assets/lutron-platinum-2026.png" alt="Lutron Platinum Dealer 2026" width="120" height="109" loading="lazy"><div><b>Lutron Platinum Dealer</b><span>Lighting control and motorized shades designed, installed and programmed by a 2026 Lutron Platinum Dealer.</span></div></div>'
@@ -668,7 +668,7 @@ home = f'''<section class="hero">
 </div></section>
 
 <section class="section"><div class="wrap">
-<div class="section-head"><div class="eyebrow">Services</div><h2 class="h2">Every trade your project needs. All licensed. All in-house.</h2></div>
+<div class="section-head"><div class="eyebrow">Services</div><h2 class="h2">Every trade your project needs. All licensed. One contract.</h2></div>
 {svc_cards(CORE_SERVICES)}
 <p style="margin-top:28px"><a href="/services/pre-wire-systems/" style="color:var(--accent);font-weight:700">Pre-wire &amp; systems built into your renovation: smart home, shades, lighting control, home theater →</a></p>
 </div></section>
@@ -795,7 +795,7 @@ SVC_DETAIL = {
   "Older apartments and houses often need a panel upgrade to carry modern loads, especially when gas cooking is replaced with induction or an EV charger is added. We check the capacity, file the permits with the Department of Buildings, and coordinate with the building or the utility when the service itself has to change."]),
  "commercial": ("Built to open on a date.", [
   "A commercial space has a lease clock running and an opening date that doesn't move. We build out the interior, run the electrical and plumbing, and install the systems the business depends on in the same sequence, so the network, cameras, displays and audio are tested before the doors open rather than after.",
-  "Because the low-voltage side is in-house, structured cabling, Wi-Fi, conference rooms, background music, digital signage and LED walls are planned with the build-out instead of added by a separate vendor later. Retail stores, offices, restaurants, dispensaries and houses of worship each get one contract, one schedule and one point of contact, with everything handed over documented."]),
+  "Because our sister company handles the low-voltage side on the same schedule, structured cabling, Wi-Fi, conference rooms, background music, digital signage and LED walls are planned with the build-out instead of added by a separate vendor later. Retail stores, offices, restaurants, dispensaries and houses of worship each get one contract, one schedule and one point of contact, with everything handed over documented."]),
 }
 
 LK = 'style="color:var(--accent);font-weight:700"'
