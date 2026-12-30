@@ -22,9 +22,9 @@ def img(name): return f"/images/{name}.jpg"
 # ---------------------------------------------------------------- services
 SERVICES = [
  dict(slug="renovations", name="Renovations", kicker="Construction & Remodeling",
-  title="Home Renovations in NYC",
+  title="Whole House Renovation in NYC",
   hero="vaulted-feature-wall",
-  short="Room-by-room or whole-house, with plumbing, electrical and technology on the same schedule.",
+  short="Apartments, co-ops, condos, brownstones and houses, renovated top to bottom or room by room.",
   intro="Most renovations stall in the gaps between trades. We run every trade from one office, so framing, rough-in, inspections and finishes happen in the right order and nobody waits on anybody.",
   includes=["Design walkthrough and single written scope","Demolition and debris removal","Framing, drywall and taping","Flooring, tile and millwork","Paint and finish carpentry","Additions, decks and paver patios","Licensed plumbing and electrical","Lighting, shades, audio and network planned in"],
   gallery=["oak-stair-runner-iron-railing","double-height-great-room","grid-glass-shower-farmhouse-sink","mirror-tv-linear-fireplace","loft-oak-bookcase-shades","slat-wall-fireplace-speakers","oak-wardrobe-tile-wall","platform-room-pendants","oak-panel-wall-cabinet","walk-in-closet-led","vaulted-framing","vaulted-scaffolding","vaulted-finishes","vaulted-feature-wall","brick-loft-before","brick-loft-kitchen","addition-framing","addition-exterior","addition-interior","composite-deck","deck-paver-patio","paver-patio","protected-job-site"]),
@@ -411,7 +411,7 @@ SEO_TITLES = {
  '/services/gut-renovations/': 'Gut Renovation NYC: Apartments, Condos & Brownstones',
  '/services/kitchens/': 'Kitchen Remodel NYC | Kitchen Renovation Contractor',
  '/services/bathrooms/': 'Bathroom Remodel NYC | Bathroom Renovation Contractor',
- '/services/renovations/': 'Whole House & Home Renovation in NYC | One Build NYC',
+ '/services/renovations/': 'Whole House Renovation NYC, Start to Finish | One Build',
 }
 def fit_title(t, path):
     if path in SEO_TITLES: return SEO_TITLES[path]
@@ -829,6 +829,10 @@ SVC_EXTRA = {
   ("One budget for every trade", f'Rooms are only half of a whole-house budget. The other half is the systems behind them. Our <a href="/blog/whole-house-renovation-cost-nyc/" {LK}>whole house renovation cost guide</a> breaks it down by home size, by room and by system.'),
   ("Living there or moving out", f'Some jobs can be phased floor by floor, others can\'t. Water, kitchen and dust decide it. Read <a href="/blog/living-through-renovation-nyc/" {LK}>living through a renovation</a> before you plan the move.'),
   ("When it becomes a gut", f'If the wiring, plumbing and walls all need replacing, a full <a href="/services/gut-renovations/" {LK}>gut renovation</a> is often the cleaner route, since every system goes in once, in order, before the walls close.'),
+  ("What a whole house renovation costs", f'Brick Underground\'s published NYC averages run $100 to $200 per square foot for a basic renovation and $250 to $300 for a gut with mid-range materials, before design, permits and building fees. That puts a 1,100 sq ft two-bedroom at about $110,000 to $220,000, or $275,000 to $330,000 as a gut. Your own price comes from a walkthrough and a written scope.'),
+  ("How long it takes", 'Brick Underground puts a co-op or condo at 4 to 6 months of construction and about 12 months start to finish, and a brownstone at 6 to 8 months of construction and 12 months or more overall. Roughly half of that year is design, board approval and permits, so those start first.'),
+  ("Co-op and condo approvals", f'The building\'s alteration agreement sets the work hours, insurance and what can move. We read it before the layout is drawn, prepare the package for your managing agent and book the freight elevator. See <a href="/services/co-op-condo-renovation/" {LK}>co-op and condo renovation</a>.'),
+  ("Brownstones, townhouses and houses", f'More floors and more systems: boiler, roof, facade and structure can all be part of the job, and exterior changes in a historic district need Landmarks approval. See <a href="/services/brownstone-renovation/" {LK}>brownstone renovation</a>.'),
  ]),
 }
 AREA_EXTRA = {

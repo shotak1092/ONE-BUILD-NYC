@@ -109,6 +109,10 @@ PLANNING_FAQS = [
 
 SVC_FAQS = {
  "renovations": [
+  ("How much does a whole house renovation cost in NYC?", "It depends on scope. Brick Underground's published NYC averages run from $100 to $200 per square foot for a basic renovation to $250 to $300 for a gut with mid-range materials, before design, permits and building fees. We price your home after a walkthrough, with the scope broken out by trade."),
+  ("How long does a whole house renovation take?", "Brick Underground puts a co-op or condo at 4 to 6 months of construction and about 12 months start to finish. A brownstone takes 6 to 8 months of construction and 12 months or more overall. You get a written schedule with the proposal."),
+  ("Can I live at home during the renovation?", "Sometimes. If the work can be phased by floor or by room and you keep a working bathroom and water, it can be done. When the kitchen, bathrooms and wiring are all open at once, moving out is usually faster and easier. We tell you which one your job is at the walkthrough."),
+  ("Do I need permits or board approval?", "Painting, flooring and cabinet swaps usually don't need a permit. Moving walls, plumbing, gas or electrical usually does, and co-ops and condos also want an alteration agreement before work starts. Our licensed plumbers and electricians file their own permits, and we prepare the building's paperwork with you."),
   ("Can you renovate one room at a time, or only whole houses?", "Both. We take on single rooms, full floors and whole houses. On smaller jobs we still check what's behind the walls so plumbing, electrical and wiring are updated while it's open."),
   ("Do you build additions, decks and patios?", "Yes. Additions, composite decks, paver patios and exterior lighting are part of our renovation work, with framing, electrical and drainage handled by the same crew."),
   ("Who manages the project day to day?", "One project lead runs the schedule for every trade and is your single point of contact from walkthrough to final handoff."),
